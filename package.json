@@ -1,0 +1,18 @@
+{
+  "dependencies": {},
+  "description": "Private Jumia Egypt price tracker — Part 2 (second half, 3,257 products) — free only, no paid services. Personal, non-profit use. Products in the 60–20,000 EGP range; WhatsApp alerts (via Muse) on a 30% drop from the first-recorded baseline price. User-editable product list.",
+  "engines": {
+    "node": ">=18"
+  },
+  "name": "jumia-eg-price-tracker-part2",
+  "private": true,
+  "scripts": {
+    "check": "node src/check.js --dry-run",
+    "check:hour": "DRY_RUN=0 node src/check.js --hour",
+    "check:live": "node src/check.js",
+    "first-pull": "node src/first-pull.js",
+    "toys-pull": "node src/toys-pull.js"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}
