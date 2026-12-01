@@ -1,0 +1,175 @@
+# Jumia Egypt price tracker — Part 2 (roqia78/jumia-eg-price-tracker-part2)
+# PREPARED 2026-12-01 — NOT YET APPLIED. Do not push via API (403 for
+# workflow files); apply in the github.com web UI signed in as roqia78,
+# after the repo secret PRODUCTS_ENCRYPTION_KEY is set. The repo already
+# exists (private, holds the old plaintext list) — flip it to Public and
+# purge the plaintext git history as a SEPARATE step before/after this
+# workflow goes live; this file alone does not do either.
+#
+# PUBLIC repo (roqia78) — GitHub Actions minutes are unlimited for
+# public repos. Each run checks ~544 products (one batch of 6) with a
+# polite 1,000 ms delay + 4 workers, about 5 min/run. All 3,265 products
+# are covered every 6 runs (every 9 hours at the 90-minute cadence). The
+# faster full sweep comes from Muse's hourly full checks on the local
+# machine. FREE ONLY — no payment method on file anywhere.
+#
+# The product list and price history in this repo are ENCRYPTED by design
+# (boundary encryption, 2026-12-01 — same design as the B.Tech and Dream
+# 2000 trackers): only *.enc files are ever committed —
+# config/products.json.enc, data/store.json.enc,
+# data/alerts-outbox.json.enc. Plaintext lives only on the VM and on
+# ephemeral runners (decrypted at run start, re-encrypted before
+# commit). The key lives ONLY in the repo secret PRODUCTS_ENCRYPTION_KEY
+# (and the local .env, gitignored) — never in this repo. Old plaintext
+# versions stay in git history until the history is rewritten
+# (separate step); encryption protects everything after it.
+#
+# What this workflow does:
+#   1. Decrypts the committed .enc files (repo secret), with a count guard
+#      so a failed decrypt fails LOUDLY instead of running a 0-product check.
+#   2. Runs a LIVE rotating check: DRY_RUN=0 node src/check.js --batch <N> --batches 6.
+#      src/check.js is live only when DRY_RUN=0, so the env var below is
+#      required for a live run. Batch = run index % 6 (epoch / 90 min), so all
+#      products are covered every 6 runs. Live mode fetches jumia.com.eg
+#      directly (free, no paid service) via the page JSON-LD Offer price.
+#      Baselines are set ONLY from a successful first live pull (actual
+#      selling price), never from the site's list/was price. A 30%+ drop
+#      below baseline writes an alert to data/alerts-outbox.json for Muse
+#      to forward on WhatsApp. Availability (in_stock / out_of_stock) is
+#      recorded in the store on every read; an out-of-stock reading never
+#      touches the price, baseline, history, or alerts. On a Cloudflare
+#      403/429 the checker pauses 60 s and retries (max 3 blocks per run),
+#      then ends gracefully with progress saved.
+#   3. Re-encrypts data/store.json and data/alerts-outbox.json and commits
+#      the .enc files back to the repo. Plaintext is deleted from the runner
+#      before the commit step, so it can never be committed by accident.
+#      No secrets are ever committed.
+#
+# NOTE: workflow files CANNOT be pushed via the API (403) — edit this file
+# in the github.com web UI. The repo secret PRODUCTS_ENCRYPTION_KEY must
+# exist before the workflow can decrypt.
+
+name: Jumia Egypt price check (Part 2)
+
+on:
+  schedule:
+    # Every 90 minutes (16 runs/day): 00:00, 01:30, 03:00, 04:30, 06:00, 07:30, 09:00, 10:30, 12:00, 13:30, 15:00, 16:30, 18:00, 19:30, 21:00, 22:30 UTC
+    - cron: '0 0,3,6,9,12,15,18,21 * * *'
+    - cron: '30 1,4,7,10,13,16,19,22 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: price-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    # ~544 products x ~1.8 s (1,000 ms delay + fetch) / 4 workers = ~4-5 min/run;
+    # 30 min cap leaves headroom without letting a hung run burn time.
+    timeout-minutes: 30
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Decrypt committed data (boundary — plaintext on runner only)
+        env:
+          PRODUCTS_ENCRYPTION_KEY: ${{ secrets.PRODUCTS_ENCRYPTION_KEY }}
+          PRODUCTS_ENCRYPTION_KEY_PREVIOUS: ${{ secrets.PRODUCTS_ENCRYPTION_KEY_PREVIOUS }}
+        run: |
+          set -euo pipefail
+          # Sanitize the secret: a pasted value often carries invisible
+          # junk (trailing newline/space, the "NAME=" prefix, direction
+          # marks, zero-width chars). A base64 key uses ONLY A-Za-z0-9+/=
+          # so keep exactly those chars, then strip a NAME= prefix —
+          # this fixes any bad paste and can never change a correct key.
+          PRODUCTS_ENCRYPTION_KEY="$(printf '%s' "${PRODUCTS_ENCRYPTION_KEY:-}" | tr -cd 'A-Za-z0-9+/=')"
+          PRODUCTS_ENCRYPTION_KEY="${PRODUCTS_ENCRYPTION_KEY#PRODUCTSENCRYPTIONKEY=}"
+          export PRODUCTS_ENCRYPTION_KEY
+          PRODUCTS_ENCRYPTION_KEY_PREVIOUS="$(printf '%s' "${PRODUCTS_ENCRYPTION_KEY_PREVIOUS:-}" | tr -cd 'A-Za-z0-9+/=')"
+          PRODUCTS_ENCRYPTION_KEY_PREVIOUS="${PRODUCTS_ENCRYPTION_KEY_PREVIOUS#PRODUCTSENCRYPTIONKEYPREVIOUS=}"
+          export PRODUCTS_ENCRYPTION_KEY_PREVIOUS
+          decrypt_one() { # $1 = .enc in, $2 = plaintext out
+            if openssl enc -d -aes-256-cbc -salt -pbkdf2 -iter 100000 -a \
+                 -pass env:PRODUCTS_ENCRYPTION_KEY -in "$1" -out "$2" 2>/dev/null; then
+              return 0
+            fi
+            if [ -n "${PRODUCTS_ENCRYPTION_KEY_PREVIOUS:-}" ]; then
+              PRODUCTS_ENCRYPTION_KEY="$PRODUCTS_ENCRYPTION_KEY_PREVIOUS" \
+                openssl enc -d -aes-256-cbc -salt -pbkdf2 -iter 100000 -a \
+                -pass env:PRODUCTS_ENCRYPTION_KEY -in "$1" -out "$2" 2>/dev/null
+            else
+              return 1
+            fi
+          }
+          test -f config/products.json.enc || { echo "ERROR: products.json.enc missing from repo"; exit 1; }
+          test -f data/store.json.enc     || { echo "ERROR: store.json.enc missing from repo"; exit 1; }
+          decrypt_one config/products.json.enc config/products.json
+          decrypt_one data/store.json.enc     data/store.json
+          if [ -f data/alerts-outbox.json.enc ]; then
+            decrypt_one data/alerts-outbox.json.enc data/alerts-outbox.json
+          fi
+          # COUNT GUARD — a missing/failed decrypt must fail LOUDLY here,
+          # never let a 0-product check run and record nothing.
+          COUNT="$(node --input-type=module -e "import fs from 'node:fs'; console.log(JSON.parse(fs.readFileSync('config/products.json','utf8')).products.length);")"
+          echo "decrypted products: $COUNT"
+          [ "$COUNT" -gt 0 ] || { echo "ERROR: decrypted product list is empty"; exit 1; }
+          STORE_N="$(node --input-type=module -e "import fs from 'node:fs'; console.log(Object.keys(JSON.parse(fs.readFileSync('data/store.json','utf8')).products||{}).length);")"
+          echo "decrypted store entries: $STORE_N"
+          [ "$STORE_N" -gt 0 ] || { echo "ERROR: decrypted store is empty (baselines would be lost)"; exit 1; }
+
+      - name: Set up Node.js 18
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Rotating price check (live, direct free fetch)
+        env:
+          DRY_RUN: '0'
+        run: |
+          BATCH=$(( ($(date -u +%s) / 5400) % 6 ))
+          echo "Batch $BATCH of 6"
+          node src/check.js --batch $BATCH --batches 6
+
+      - name: Re-encrypt store + outbox before commit (boundary)
+        env:
+          PRODUCTS_ENCRYPTION_KEY: ${{ secrets.PRODUCTS_ENCRYPTION_KEY }}
+        run: |
+          set -euo pipefail
+          # Sanitize the secret (see Decrypt step): keep only base64 chars.
+          PRODUCTS_ENCRYPTION_KEY="$(printf '%s' "${PRODUCTS_ENCRYPTION_KEY:-}" | tr -cd 'A-Za-z0-9+/=')"
+          PRODUCTS_ENCRYPTION_KEY="${PRODUCTS_ENCRYPTION_KEY#PRODUCTSENCRYPTIONKEY=}"
+          export PRODUCTS_ENCRYPTION_KEY
+          openssl enc -aes-256-cbc -salt -pbkdf2 -iter 100000 -a \
+            -pass env:PRODUCTS_ENCRYPTION_KEY \
+            -in data/store.json -out data/store.json.enc
+          rm -f data/store.json
+          if [ -f data/alerts-outbox.json ]; then
+            openssl enc -aes-256-cbc -salt -pbkdf2 -iter 100000 -a \
+              -pass env:PRODUCTS_ENCRYPTION_KEY \
+              -in data/alerts-outbox.json -out data/alerts-outbox.json.enc
+            rm -f data/alerts-outbox.json
+          fi
+          # The decrypted product list is runner-only; delete it too so no
+          # later step can commit it by accident.
+          rm -f config/products.json
+
+      - name: Commit encrypted store and alerts back to the repo
+        # data/alerts-outbox.json.enc only exists when an alert fired; adding
+        # both files in one git add fails the whole step (exit 128) when it
+        # is missing, which also loses data/store.json.enc. Add each file
+        # separately and tolerate the missing one.
+        run: |
+          git config user.name "roqia78"
+          git config user.email "roqiastore.drcare@gmail.com"
+          git add -f data/store.json.enc || true
+          git add -f data/alerts-outbox.json.enc || true
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "chore: update price store [skip ci]"
+            git push
+          fi
