@@ -1,11 +1,11 @@
 {
-  "run_at": "2026-12-05T05:52:58.278176+00:00",
-  "total": 3265,
-  "priced": 2934,
-  "blocked": 4,
+  "run_at": "2026-12-05T07:38:22.558434+00:00",
+  "total": 3508,
+  "priced": 3179,
+  "blocked": 1,
   "no_price": 0,
-  "out_of_stock": 327,
-  "priced_rate": 89.9,
+  "out_of_stock": 328,
+  "priced_rate": 90.6,
   "light_pages": 0,
   "light_rate": 0.0,
   "duration_secs": null,
@@ -123,6 +123,22 @@
       "url": "https://www.jumia.com.eg/lc-waikiki-crew-neck-mikanos-printed-mens-t-shirt-134318638.html"
     },
     {
+      "id": "jumia-134169861",
+      "name": "Men's Polo Neck T-Shirt",
+      "baseline": 659.0,
+      "price": 359.0,
+      "drop_pct": 45.5,
+      "url": "https://www.jumia.com.eg/lc-waikiki-mens-polo-neck-t-shirt-134169861.html"
+    },
+    {
+      "id": "jumia-135285763",
+      "name": "Children’s doll",
+      "baseline": 1200.0,
+      "price": 659.0,
+      "drop_pct": 45.1,
+      "url": "https://www.jumia.com.eg/generic-childrens-doll-135285763.html"
+    },
+    {
       "id": "jumia-135285761",
       "name": "HAPPY Cute Doll with Glasses, Music, and Lights",
       "baseline": 450.0,
@@ -155,20 +171,20 @@
       "url": "https://www.jumia.com.eg/lc-waikiki-standard-fit-mens-gabardine-cargo-shorts-113424510.html"
     },
     {
-      "id": "jumia-134459085",
-      "name": "Defacto Oversize Fit Shirt Collar Linen Short Sleeve Shirt",
-      "baseline": 1039.0,
-      "price": 599.0,
-      "drop_pct": 42.3,
-      "url": "https://www.jumia.com.eg/defacto-oversize-fit-shirt-collar-linen-short-sleeve-shirt-134459085.html"
-    },
-    {
       "id": "jumia-134390910",
       "name": "Slim Fit Crew Neck Short Sleeve T-Shirt - Lt.Grey Melange",
       "baseline": 279.0,
       "price": 161.0,
       "drop_pct": 42.3,
       "url": "https://www.jumia.com.eg/defacto-slim-fit-crew-neck-short-sleeve-t-shirt-lt.grey-melange-134390910.html"
+    },
+    {
+      "id": "jumia-134459085",
+      "name": "Defacto Oversize Fit Shirt Collar Linen Short Sleeve Shirt",
+      "baseline": 1039.0,
+      "price": 599.0,
+      "drop_pct": 42.3,
+      "url": "https://www.jumia.com.eg/defacto-oversize-fit-shirt-collar-linen-short-sleeve-shirt-134459085.html"
     },
     {
       "id": "jumia-134340498",
@@ -283,20 +299,20 @@
       "url": "https://www.jumia.com.eg/lc-waikiki-regular-fit-short-sleeve-mens-shirt-133814911.html"
     },
     {
-      "id": "jumia-97111106",
-      "name": "Life True Wireless ANC Earbuds with Charging Case - Black",
-      "baseline": 1500.0,
-      "price": 999.0,
-      "drop_pct": 33.4,
-      "url": "https://www.jumia.com.eg/soundpeats-life-true-wireless-anc-earbuds-with-charging-case-black-97111106.html"
-    },
-    {
       "id": "jumia-135293773",
       "name": "Super Trim 2 in 1 Full Body Hair Trimmer and Shaver, V-361, USB Charging, IPX6 Waterproof, LED Displ",
       "baseline": 1199.0,
       "price": 799.0,
       "drop_pct": 33.4,
       "url": "https://www.jumia.com.eg/vgr-super-trim-2-in-1-full-body-hair-trimmer-and-shaver-v-361-usb-charging-ipx6-waterproof-led-display-500mah-lithium-battery-blue-135293773.html"
+    },
+    {
+      "id": "jumia-97111106",
+      "name": "Life True Wireless ANC Earbuds with Charging Case - Black",
+      "baseline": 1500.0,
+      "price": 999.0,
+      "drop_pct": 33.4,
+      "url": "https://www.jumia.com.eg/soundpeats-life-true-wireless-anc-earbuds-with-charging-case-black-97111106.html"
     },
     {
       "id": "jumia-134091340",
@@ -369,22 +385,22 @@
   "light_by_shard": {
     "0": {
       "light": 0,
-      "total": 817,
+      "total": 877,
       "rate": 0.0
     },
     "1": {
       "light": 0,
-      "total": 816,
+      "total": 877,
       "rate": 0.0
     },
     "2": {
       "light": 0,
-      "total": 816,
+      "total": 877,
       "rate": 0.0
     },
     "3": {
       "light": 0,
-      "total": 816,
+      "total": 877,
       "rate": 0.0
     }
   }
