@@ -1,11 +1,11 @@
 {
-  "run_at": "2026-12-05T16:18:02.010322+00:00",
-  "total": 4707,
-  "priced": 4347,
+  "run_at": "2026-12-05T17:54:57.002138+00:00",
+  "total": 4779,
+  "priced": 4421,
   "blocked": 0,
   "no_price": 0,
-  "out_of_stock": 360,
-  "priced_rate": 92.4,
+  "out_of_stock": 358,
+  "priced_rate": 92.5,
   "light_pages": 0,
   "light_rate": 0.0,
   "duration_secs": null,
@@ -43,6 +43,14 @@
       "url": "https://www.jumia.com.eg/defacto-knitted-short-sleeve-t-shirt-aqua-134257745.html"
     },
     {
+      "id": "jumia-134513184",
+      "name": "LC Waikiki Crew Neck Patterned Baby Girl's Dress",
+      "baseline": 819.0,
+      "price": 269.0,
+      "drop_pct": 67.2,
+      "url": "https://www.jumia.com.eg/lc-waikiki-crew-neck-patterned-baby-girls-dress-134513184.html"
+    },
+    {
       "id": "jumia-134887273",
       "name": "Relaxed Fit Men's Sweatpants",
       "baseline": 1689.0,
@@ -73,6 +81,14 @@
       "price": 699.0,
       "drop_pct": 55.2,
       "url": "https://www.jumia.com.eg/lc-waikiki-regular-fit-dobby-shirt-for-men-135072332.html"
+    },
+    {
+      "id": "jumia-134088630",
+      "name": "Man Young Woven Top - Ecru",
+      "baseline": 1299.0,
+      "price": 616.0,
+      "drop_pct": 52.6,
+      "url": "https://www.jumia.com.eg/defacto-man-young-woven-top-ecru-134088630.html"
     },
     {
       "id": "jumia-133844705",
@@ -163,20 +179,20 @@
       "url": "https://www.jumia.com.eg/lc-waikiki-standard-fit-mens-gabardine-cargo-shorts-113424510.html"
     },
     {
-      "id": "jumia-134390910",
-      "name": "Slim Fit Crew Neck Short Sleeve T-Shirt - Lt.Grey Melange",
-      "baseline": 279.0,
-      "price": 161.0,
-      "drop_pct": 42.3,
-      "url": "https://www.jumia.com.eg/defacto-slim-fit-crew-neck-short-sleeve-t-shirt-lt.grey-melange-134390910.html"
-    },
-    {
       "id": "jumia-134459085",
       "name": "Defacto Oversize Fit Shirt Collar Linen Short Sleeve Shirt",
       "baseline": 1039.0,
       "price": 599.0,
       "drop_pct": 42.3,
       "url": "https://www.jumia.com.eg/defacto-oversize-fit-shirt-collar-linen-short-sleeve-shirt-134459085.html"
+    },
+    {
+      "id": "jumia-134390910",
+      "name": "Slim Fit Crew Neck Short Sleeve T-Shirt - Lt.Grey Melange",
+      "baseline": 279.0,
+      "price": 161.0,
+      "drop_pct": 42.3,
+      "url": "https://www.jumia.com.eg/defacto-slim-fit-crew-neck-short-sleeve-t-shirt-lt.grey-melange-134390910.html"
     },
     {
       "id": "jumia-134340498",
@@ -291,6 +307,14 @@
       "url": "https://www.jumia.com.eg/lc-waikiki-polo-striped-mens-t-shirt-134840403.html"
     },
     {
+      "id": "jumia-134246355",
+      "name": "Regular Fit Long Sleeve Men's Shirt",
+      "baseline": 939.0,
+      "price": 623.0,
+      "drop_pct": 33.7,
+      "url": "https://www.jumia.com.eg/lc-waikiki-regular-fit-long-sleeve-mens-shirt-134246355.html"
+    },
+    {
       "id": "jumia-135293773",
       "name": "Super Trim 2 in 1 Full Body Hair Trimmer and Shaver, V-361, USB Charging, IPX6 Waterproof, LED Displ",
       "baseline": 1199.0,
@@ -369,22 +393,22 @@
   "light_by_shard": {
     "0": {
       "light": 0,
-      "total": 1177,
+      "total": 1195,
       "rate": 0.0
     },
     "1": {
       "light": 0,
-      "total": 1177,
+      "total": 1195,
       "rate": 0.0
     },
     "2": {
       "light": 0,
-      "total": 1177,
+      "total": 1195,
       "rate": 0.0
     },
     "3": {
       "light": 0,
-      "total": 1176,
+      "total": 1194,
       "rate": 0.0
     }
   }
