@@ -1,0 +1,383 @@
+{
+  "run_at": "2026-12-05T01:36:36.084844+00:00",
+  "total": 3265,
+  "priced": 2984,
+  "blocked": 0,
+  "no_price": 0,
+  "out_of_stock": 281,
+  "priced_rate": 91.4,
+  "light_pages": 0,
+  "light_rate": 0.0,
+  "duration_secs": null,
+  "candidates": [
+    {
+      "id": "jumia-130154099",
+      "name": "cto Man Boxy Fit Short Sleeve Knitted T-Shirt",
+      "baseline": 3526.0,
+      "price": 345.0,
+      "drop_pct": 90.2,
+      "url": "https://www.jumia.com.eg/defacto-cto-man-boxy-fit-short-sleeve-knitted-t-shirt-130154099.html"
+    },
+    {
+      "id": "jumia-130154046",
+      "name": "cto Man Regular Fit Knitted Polo T-Shirt",
+      "baseline": 3399.0,
+      "price": 369.0,
+      "drop_pct": 89.1,
+      "url": "https://www.jumia.com.eg/defacto-cto-man-regular-fit-knitted-polo-t-shirt-130154046.html"
+    },
+    {
+      "id": "jumia-134268473",
+      "name": "Defacto Boy  Short Sleeve T  Shirt - White",
+      "baseline": 799.0,
+      "price": 144.0,
+      "drop_pct": 82.0,
+      "url": "https://www.jumia.com.eg/defacto-boy-short-sleeve-t-shirt-white-134268473.html"
+    },
+    {
+      "id": "jumia-134257745",
+      "name": "Defacto Knitted Short Sleeve T-Shirt - Aqua",
+      "baseline": 699.0,
+      "price": 145.0,
+      "drop_pct": 79.3,
+      "url": "https://www.jumia.com.eg/defacto-knitted-short-sleeve-t-shirt-aqua-134257745.html"
+    },
+    {
+      "id": "jumia-134887273",
+      "name": "Relaxed Fit Men's Sweatpants",
+      "baseline": 1689.0,
+      "price": 649.0,
+      "drop_pct": 61.6,
+      "url": "https://www.jumia.com.eg/lc-waikiki-relaxed-fit-mens-sweatpants-134887273.html"
+    },
+    {
+      "id": "jumia-134242307",
+      "name": "Lc Waikiki Crew Neck Mickey Mouse Printed Womens T Shirt",
+      "baseline": 739.0,
+      "price": 289.0,
+      "drop_pct": 60.9,
+      "url": "https://www.jumia.com.eg/lc-waikiki-crew-neck-mickey-mouse-printed-womens-t-shirt-134242307.html"
+    },
+    {
+      "id": "jumia-135273164",
+      "name": "Fogg Napoleon Perfume Spray For Men 120 Ml",
+      "baseline": 370.0,
+      "price": 149.0,
+      "drop_pct": 59.7,
+      "url": "https://www.jumia.com.eg/fogg-napoleon-perfume-spray-for-men-120-ml-135273164.html"
+    },
+    {
+      "id": "jumia-135072332",
+      "name": "Regular Fit Dobby Shirt For Men",
+      "baseline": 1559.0,
+      "price": 699.0,
+      "drop_pct": 55.2,
+      "url": "https://www.jumia.com.eg/lc-waikiki-regular-fit-dobby-shirt-for-men-135072332.html"
+    },
+    {
+      "id": "jumia-133844705",
+      "name": "Mini Smartphone Photo Printer Smart Instant Pocket Wireless Mini Printer",
+      "baseline": 1200.0,
+      "price": 599.0,
+      "drop_pct": 50.1,
+      "url": "https://www.jumia.com.eg/generic-mini-smartphone-photo-printer-smart-instant-pocket-wireless-mini-printer-133844705.html"
+    },
+    {
+      "id": "jumia-135036487",
+      "name": "Deodorant Spray Raspberry Marshmellow  200 ml",
+      "baseline": 275.0,
+      "price": 137.5,
+      "drop_pct": 50.0,
+      "url": "https://www.jumia.com.eg/vacation-deodorant-spray-raspberry-marshmellow-200-ml-135036487.html"
+    },
+    {
+      "id": "jumia-134188178",
+      "name": "Man Slim Fit Trousers - SAND",
+      "baseline": 1299.0,
+      "price": 676.0,
+      "drop_pct": 48.0,
+      "url": "https://www.jumia.com.eg/defacto-man-slim-fit-trousers-sand-134188178.html"
+    },
+    {
+      "id": "jumia-134318638",
+      "name": "Crew Neck Mikanos Printed Men's T-Shirt",
+      "baseline": 519.0,
+      "price": 279.0,
+      "drop_pct": 46.2,
+      "url": "https://www.jumia.com.eg/lc-waikiki-crew-neck-mikanos-printed-mens-t-shirt-134318638.html"
+    },
+    {
+      "id": "jumia-135285763",
+      "name": "Children’s doll",
+      "baseline": 1200.0,
+      "price": 659.0,
+      "drop_pct": 45.1,
+      "url": "https://www.jumia.com.eg/generic-childrens-doll-135285763.html"
+    },
+    {
+      "id": "jumia-135285761",
+      "name": "HAPPY Cute Doll with Glasses, Music, and Lights",
+      "baseline": 450.0,
+      "price": 249.0,
+      "drop_pct": 44.7,
+      "url": "https://www.jumia.com.eg/generic-happy-cute-doll-with-glasses-music-and-lights-135285761.html"
+    },
+    {
+      "id": "jumia-135067403",
+      "name": "Defacto Harry Potter Oversize Wide Fit Crew Neck Sweatshirt Girls'",
+      "baseline": 899.0,
+      "price": 509.0,
+      "drop_pct": 43.4,
+      "url": "https://www.jumia.com.eg/defacto-harry-potter-oversize-wide-fit-crew-neck-sweatshirt-girls-135067403.html"
+    },
+    {
+      "id": "jumia-135122456",
+      "name": "Men's Trainer Socks 5 Pack",
+      "baseline": 419.0,
+      "price": 239.0,
+      "drop_pct": 43.0,
+      "url": "https://www.jumia.com.eg/lc-waikiki-mens-trainer-socks-5-pack-135122456.html"
+    },
+    {
+      "id": "jumia-113424510",
+      "name": "Standard Fit Mens Gabardine Cargo Shorts",
+      "baseline": 1189.0,
+      "price": 679.0,
+      "drop_pct": 42.9,
+      "url": "https://www.jumia.com.eg/lc-waikiki-standard-fit-mens-gabardine-cargo-shorts-113424510.html"
+    },
+    {
+      "id": "jumia-134459085",
+      "name": "Defacto Oversize Fit Shirt Collar Linen Short Sleeve Shirt",
+      "baseline": 1039.0,
+      "price": 599.0,
+      "drop_pct": 42.3,
+      "url": "https://www.jumia.com.eg/defacto-oversize-fit-shirt-collar-linen-short-sleeve-shirt-134459085.html"
+    },
+    {
+      "id": "jumia-134390910",
+      "name": "Slim Fit Crew Neck Short Sleeve T-Shirt - Lt.Grey Melange",
+      "baseline": 279.0,
+      "price": 161.0,
+      "drop_pct": 42.3,
+      "url": "https://www.jumia.com.eg/defacto-slim-fit-crew-neck-short-sleeve-t-shirt-lt.grey-melange-134390910.html"
+    },
+    {
+      "id": "jumia-134340498",
+      "name": "Defacto Regular Fit Trousers",
+      "baseline": 1359.0,
+      "price": 799.0,
+      "drop_pct": 41.2,
+      "url": "https://www.jumia.com.eg/defacto-regular-fit-trousers-134340498.html"
+    },
+    {
+      "id": "jumia-134920897",
+      "name": "Crew Neck Striped Men's T-Shirt",
+      "baseline": 1319.0,
+      "price": 789.0,
+      "drop_pct": 40.2,
+      "url": "https://www.jumia.com.eg/lc-waikiki-crew-neck-striped-mens-t-shirt-134920897.html"
+    },
+    {
+      "id": "jumia-129945071",
+      "name": "Men's Standard Molded Striped Shorts - Dark Blue",
+      "baseline": 1079.0,
+      "price": 649.0,
+      "drop_pct": 39.9,
+      "url": "https://www.jumia.com.eg/lc-waikiki-mens-standard-molded-striped-shorts-dark-blue-129945071.html"
+    },
+    {
+      "id": "jumia-135228430",
+      "name": "%100 Cotton Boxy Fit Crew Neck Back Printed Short Sleeve Brown T-Shirt",
+      "baseline": 999.0,
+      "price": 612.0,
+      "drop_pct": 38.7,
+      "url": "https://www.jumia.com.eg/defacto-100-cotton-boxy-fit-crew-neck-back-printed-short-sleeve-brown-t-shirt-135228430.html"
+    },
+    {
+      "id": "jumia-120517243",
+      "name": "Son Visage Miss Visage for Women Eau de Parfum – Elegant Feminine Fragrance with Floral & Warm Notes",
+      "baseline": 810.0,
+      "price": 499.0,
+      "drop_pct": 38.4,
+      "url": "https://www.jumia.com.eg/son-visage-son-visage-miss-visage-for-women-eau-de-parfum-elegant-feminine-fragrance-with-floral-warm-notes-edp-100ml-120517243.html"
+    },
+    {
+      "id": "jumia-134594628",
+      "name": "Man Young Woven Top - Orange",
+      "baseline": 999.0,
+      "price": 616.0,
+      "drop_pct": 38.3,
+      "url": "https://www.jumia.com.eg/defacto-man-young-woven-top-orange-134594628.html"
+    },
+    {
+      "id": "jumia-134823235",
+      "name": "Regular Fit Men's Crinkle Shirt",
+      "baseline": 1289.0,
+      "price": 799.0,
+      "drop_pct": 38.0,
+      "url": "https://www.jumia.com.eg/lc-waikiki-regular-fit-mens-crinkle-shirt-134823235.html"
+    },
+    {
+      "id": "jumia-135067694",
+      "name": "Defacto Pile Detail Pocketed Gabardine Skirt Girls'",
+      "baseline": 239.0,
+      "price": 149.0,
+      "drop_pct": 37.7,
+      "url": "https://www.jumia.com.eg/defacto-pile-detail-pocketed-gabardine-skirt-girls-135067694.html"
+    },
+    {
+      "id": "jumia-134668233",
+      "name": "Defacto Regular Fit Shirt Collar Short Sleeve Blouse",
+      "baseline": 639.0,
+      "price": 399.0,
+      "drop_pct": 37.6,
+      "url": "https://www.jumia.com.eg/defacto-regular-fit-shirt-collar-short-sleeve-blouse-134668233.html"
+    },
+    {
+      "id": "jumia-135066025",
+      "name": "Regular Fit Open Collar Summer Short Sleeve Shirt",
+      "baseline": 899.0,
+      "price": 570.0,
+      "drop_pct": 36.6,
+      "url": "https://www.jumia.com.eg/defacto-regular-fit-open-collar-summer-short-sleeve-shirt-135066025.html"
+    },
+    {
+      "id": "jumia-135157040",
+      "name": "Knee Length Men's Swimming Shorts",
+      "baseline": 719.0,
+      "price": 469.0,
+      "drop_pct": 34.8,
+      "url": "https://www.jumia.com.eg/lc-waikiki-knee-length-mens-swimming-shorts-135157040.html"
+    },
+    {
+      "id": "jumia-134880655",
+      "name": "Standard-Fit Men's Joggers With Zip Pockets",
+      "baseline": 1079.0,
+      "price": 709.0,
+      "drop_pct": 34.3,
+      "url": "https://www.jumia.com.eg/lc-waikiki-standard-fit-mens-joggers-with-zip-pockets-134880655.html"
+    },
+    {
+      "id": "jumia-134840403",
+      "name": "Polo Striped Men's T-Shirt",
+      "baseline": 1319.0,
+      "price": 869.0,
+      "drop_pct": 34.1,
+      "url": "https://www.jumia.com.eg/lc-waikiki-polo-striped-mens-t-shirt-134840403.html"
+    },
+    {
+      "id": "jumia-133814911",
+      "name": "Lc Waikiki Regular Fit Short Sleeve Mens Shirt",
+      "baseline": 939.0,
+      "price": 619.0,
+      "drop_pct": 34.1,
+      "url": "https://www.jumia.com.eg/lc-waikiki-regular-fit-short-sleeve-mens-shirt-133814911.html"
+    },
+    {
+      "id": "jumia-97111106",
+      "name": "Life True Wireless ANC Earbuds with Charging Case - Black",
+      "baseline": 1500.0,
+      "price": 999.0,
+      "drop_pct": 33.4,
+      "url": "https://www.jumia.com.eg/soundpeats-life-true-wireless-anc-earbuds-with-charging-case-black-97111106.html"
+    },
+    {
+      "id": "jumia-135293773",
+      "name": "Super Trim 2 in 1 Full Body Hair Trimmer and Shaver, V-361, USB Charging, IPX6 Waterproof, LED Displ",
+      "baseline": 1199.0,
+      "price": 799.0,
+      "drop_pct": 33.4,
+      "url": "https://www.jumia.com.eg/vgr-super-trim-2-in-1-full-body-hair-trimmer-and-shaver-v-361-usb-charging-ipx6-waterproof-led-display-500mah-lithium-battery-blue-135293773.html"
+    },
+    {
+      "id": "jumia-134091340",
+      "name": "DeFactoFit Slim Fit Narrow Cut Sports Short Leg Shorts",
+      "baseline": 309.0,
+      "price": 208.0,
+      "drop_pct": 32.7,
+      "url": "https://www.jumia.com.eg/defacto-defactofit-slim-fit-narrow-cut-sports-short-leg-shorts-134091340.html"
+    },
+    {
+      "id": "jumia-134694571",
+      "name": "Defacto Boys' Elastic Waist and Cuff Cargo Pocket Jogger Sweatpants",
+      "baseline": 999.0,
+      "price": 676.0,
+      "drop_pct": 32.3,
+      "url": "https://www.jumia.com.eg/defacto-boys-elastic-waist-and-cuff-cargo-pocket-jogger-sweatpants-134694571.html"
+    },
+    {
+      "id": "jumia-135200905",
+      "name": "LC Waikiki Collar Frilled Girl's T-Shirt",
+      "baseline": 409.0,
+      "price": 279.0,
+      "drop_pct": 31.8,
+      "url": "https://www.jumia.com.eg/lc-waikiki-collar-frilled-girls-t-shirt-135200905.html"
+    },
+    {
+      "id": "jumia-134379592",
+      "name": "LC Waikiki Casual Fit Men's Shirt Jacket",
+      "baseline": 1239.0,
+      "price": 849.0,
+      "drop_pct": 31.5,
+      "url": "https://www.jumia.com.eg/lc-waikiki-casual-fit-mens-shirt-jacket-134379592.html"
+    },
+    {
+      "id": "jumia-134318614",
+      "name": "Men's Velcro Sandals",
+      "baseline": 959.0,
+      "price": 659.0,
+      "drop_pct": 31.3,
+      "url": "https://www.jumia.com.eg/lc-waikiki-mens-velcro-sandals-134318614.html"
+    },
+    {
+      "id": "jumia-134986620",
+      "name": "Regular Fit Soft Touch Men's Sweatpants",
+      "baseline": 1169.0,
+      "price": 809.0,
+      "drop_pct": 30.8,
+      "url": "https://www.jumia.com.eg/lc-waikiki-regular-fit-soft-touch-mens-sweatpants-134986620.html"
+    },
+    {
+      "id": "jumia-135075336",
+      "name": "Crew Neck Printed Men's T-Shirt",
+      "baseline": 589.0,
+      "price": 409.0,
+      "drop_pct": 30.6,
+      "url": "https://www.jumia.com.eg/lc-waikiki-crew-neck-printed-mens-t-shirt-135075336.html"
+    },
+    {
+      "id": "jumia-133937917",
+      "name": "Regular Fit Long Sleeve Plaid Men's Shirt",
+      "baseline": 919.0,
+      "price": 639.0,
+      "drop_pct": 30.5,
+      "url": "https://www.jumia.com.eg/lc-waikiki-regular-fit-long-sleeve-plaid-mens-shirt-133937917.html"
+    }
+  ],
+  "gate_flips_7d": 0,
+  "gate_flips": [],
+  "gate_pinned": [],
+  "light_by_shard": {
+    "0": {
+      "light": 0,
+      "total": 817,
+      "rate": 0.0
+    },
+    "1": {
+      "light": 0,
+      "total": 816,
+      "rate": 0.0
+    },
+    "2": {
+      "light": 0,
+      "total": 816,
+      "rate": 0.0
+    },
+    "3": {
+      "light": 0,
+      "total": 816,
+      "rate": 0.0
+    }
+  }
+}
