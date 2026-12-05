@@ -1,11 +1,11 @@
 {
-  "run_at": "2026-12-05T01:36:36.084844+00:00",
+  "run_at": "2026-12-05T03:02:03.392599+00:00",
   "total": 3265,
-  "priced": 2984,
+  "priced": 2939,
   "blocked": 0,
   "no_price": 0,
-  "out_of_stock": 281,
-  "priced_rate": 91.4,
+  "out_of_stock": 326,
+  "priced_rate": 90.0,
   "light_pages": 0,
   "light_rate": 0.0,
   "duration_secs": null,
@@ -43,6 +43,14 @@
       "url": "https://www.jumia.com.eg/defacto-knitted-short-sleeve-t-shirt-aqua-134257745.html"
     },
     {
+      "id": "jumia-134513184",
+      "name": "LC Waikiki Crew Neck Patterned Baby Girl's Dress",
+      "baseline": 819.0,
+      "price": 269.0,
+      "drop_pct": 67.2,
+      "url": "https://www.jumia.com.eg/lc-waikiki-crew-neck-patterned-baby-girls-dress-134513184.html"
+    },
+    {
       "id": "jumia-134887273",
       "name": "Relaxed Fit Men's Sweatpants",
       "baseline": 1689.0,
@@ -73,6 +81,14 @@
       "price": 699.0,
       "drop_pct": 55.2,
       "url": "https://www.jumia.com.eg/lc-waikiki-regular-fit-dobby-shirt-for-men-135072332.html"
+    },
+    {
+      "id": "jumia-134088630",
+      "name": "Man Young Woven Top - Ecru",
+      "baseline": 1299.0,
+      "price": 616.0,
+      "drop_pct": 52.6,
+      "url": "https://www.jumia.com.eg/defacto-man-young-woven-top-ecru-134088630.html"
     },
     {
       "id": "jumia-133844705",
