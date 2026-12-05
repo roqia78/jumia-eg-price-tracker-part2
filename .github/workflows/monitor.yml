@@ -1,4 +1,7 @@
 name: monitor
+concurrency:
+  group: monitor
+  cancel-in-progress: false
 
 # Jumia Part 2 monitor — Amazon-style monitoring layer (2026-12-05).
 # Full 3,265-product scan every 90 min, golden gate FIRST (zero false
@@ -31,8 +34,7 @@ on:
   schedule:
     # Every 90 minutes, offset 12 min from check.yml (:00/:30 UTC):
     # :12/:42 UTC = 02:12/03:42 EET etc. (16 runs/day)
-    - cron: "12 0,3,6,9,12,15,18,21 * * *"
-    - cron: "42 1,4,7,10,13,16,19,22 * * *"
+  - cron: "12 * * * *"
   workflow_dispatch:
 
 permissions:
