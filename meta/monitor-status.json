@@ -1,10 +1,10 @@
 {
-  "run_at": "2026-12-05T17:54:57.002138+00:00",
-  "total": 4779,
-  "priced": 4421,
-  "blocked": 0,
+  "run_at": "2026-12-05T19:25:13.937271+00:00",
+  "total": 4824,
+  "priced": 4461,
+  "blocked": 1,
   "no_price": 0,
-  "out_of_stock": 358,
+  "out_of_stock": 362,
   "priced_rate": 92.5,
   "light_pages": 0,
   "light_rate": 0.0,
@@ -179,20 +179,20 @@
       "url": "https://www.jumia.com.eg/lc-waikiki-standard-fit-mens-gabardine-cargo-shorts-113424510.html"
     },
     {
-      "id": "jumia-134459085",
-      "name": "Defacto Oversize Fit Shirt Collar Linen Short Sleeve Shirt",
-      "baseline": 1039.0,
-      "price": 599.0,
-      "drop_pct": 42.3,
-      "url": "https://www.jumia.com.eg/defacto-oversize-fit-shirt-collar-linen-short-sleeve-shirt-134459085.html"
-    },
-    {
       "id": "jumia-134390910",
       "name": "Slim Fit Crew Neck Short Sleeve T-Shirt - Lt.Grey Melange",
       "baseline": 279.0,
       "price": 161.0,
       "drop_pct": 42.3,
       "url": "https://www.jumia.com.eg/defacto-slim-fit-crew-neck-short-sleeve-t-shirt-lt.grey-melange-134390910.html"
+    },
+    {
+      "id": "jumia-134459085",
+      "name": "Defacto Oversize Fit Shirt Collar Linen Short Sleeve Shirt",
+      "baseline": 1039.0,
+      "price": 599.0,
+      "drop_pct": 42.3,
+      "url": "https://www.jumia.com.eg/defacto-oversize-fit-shirt-collar-linen-short-sleeve-shirt-134459085.html"
     },
     {
       "id": "jumia-134340498",
@@ -275,6 +275,14 @@
       "url": "https://www.jumia.com.eg/defacto-regular-fit-open-collar-summer-short-sleeve-shirt-135066025.html"
     },
     {
+      "id": "jumia-135120869",
+      "name": "LC Waikiki Regular Fit Hooded Men's Raincoat",
+      "baseline": 2039.0,
+      "price": 1329.0,
+      "drop_pct": 34.8,
+      "url": "https://www.jumia.com.eg/lc-waikiki-regular-fit-hooded-mens-raincoat-135120869.html"
+    },
+    {
       "id": "jumia-135157040",
       "name": "Knee Length Men's Swimming Shorts",
       "baseline": 719.0,
@@ -339,14 +347,6 @@
       "url": "https://www.jumia.com.eg/defacto-boys-elastic-waist-and-cuff-cargo-pocket-jogger-sweatpants-134694571.html"
     },
     {
-      "id": "jumia-135200905",
-      "name": "LC Waikiki Collar Frilled Girl's T-Shirt",
-      "baseline": 409.0,
-      "price": 279.0,
-      "drop_pct": 31.8,
-      "url": "https://www.jumia.com.eg/lc-waikiki-collar-frilled-girls-t-shirt-135200905.html"
-    },
-    {
       "id": "jumia-134379592",
       "name": "LC Waikiki Casual Fit Men's Shirt Jacket",
       "baseline": 1239.0,
@@ -393,22 +393,22 @@
   "light_by_shard": {
     "0": {
       "light": 0,
-      "total": 1195,
+      "total": 1206,
       "rate": 0.0
     },
     "1": {
       "light": 0,
-      "total": 1195,
+      "total": 1206,
       "rate": 0.0
     },
     "2": {
       "light": 0,
-      "total": 1195,
+      "total": 1206,
       "rate": 0.0
     },
     "3": {
       "light": 0,
-      "total": 1194,
+      "total": 1206,
       "rate": 0.0
     }
   }
