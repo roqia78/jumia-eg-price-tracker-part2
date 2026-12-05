@@ -1,0 +1,196 @@
+name: monitor
+
+# Jumia Part 2 monitor — Amazon-style monitoring layer (2026-12-05).
+# Full 3,265-product scan every 90 min, golden gate FIRST (zero false
+# prices), blocked list for the server rescue layer. ADDITIONAL layer —
+# check.yml (rotating batches) and the local VM full checks KEEP RUNNING.
+# FREE ONLY — public repo, unlimited Actions minutes, no payment method.
+#
+# What this workflow does:
+#   1. gate: fetches 6 golden pages (5 priced + 1 dead) and fails the
+#      run on ANY false price, wrong price (>2% off) or unexpected
+#      status. A stock change needs TWO consecutive reads before the
+#      gate auto-flips its expectation (recorded in meta/gate-watch.json).
+#   2. scan (4 shards in parallel): each shard fetches ~769 products
+#      DIRECT with the honest bot UA (MuseBot/1.0 — fake browser UAs get
+#      Cloudflare-blocked). 2 workers/shard + 1.5 s delay ~= 155 req/min,
+#      under Jumia's 200 req/min robots.txt limit. Price from JSON-LD
+#      Offer only; a redirect off the product slug = out_of_stock;
+#      a JSON-LD OutOfStock offer is never a price; a 30%+ drop below
+#      baseline with availability in_stock = candidate.
+#   3. merge: combines the 4 shard partials into meta/monitor-status.json
+#      (+ candidates) and meta/monitor-blocked.json, and commits ONLY
+#      those two files. The store is NEVER written by this workflow —
+#      baselines live in data/store.json.enc, touched only by check.yml
+#      and the local checker.
+#
+# NOTE: workflow files CANNOT be pushed via the API (403) — edit this
+# file in the github.com web UI signed in as roqia78.
+
+on:
+  schedule:
+    # Every 90 minutes, offset 12 min from check.yml (:00/:30 UTC):
+    # :12/:42 UTC = 02:12/03:42 EET etc. (16 runs/day)
+    - cron: "12 0,3,6,9,12,15,18,21 * * *"
+    - cron: "42 1,4,7,10,13,16,19,22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install fetcher
+        run: pip install "curl_cffi==0.17.0"
+      - name: Golden gate (extraction safety — zero false prices)
+        run: python3 tools/monitor_scan.py --gate
+
+      - name: Persist gate watch (auto-flip record)
+        if: always()
+        run: |
+          git config user.name "muse-relay"
+          git config user.email "muse-relay@local"
+          [ -f meta/gate-watch.json ] && git add meta/gate-watch.json || true
+          git add tools/monitor_scan.py
+          if ! git diff --cached --quiet; then
+            git commit -m "gate watch: auto-flip record [skip ci]"
+            # The repo moves under us (check.yml commits): rebase before
+            # pushing, or the record is lost to a push race.
+            git pull --rebase origin main || echo "gate-watch rebase failed (record retries next run)"
+            git push || echo "gate-watch push failed (record retries next run)"
+          fi
+
+  scan:
+    needs: gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install fetcher
+        run: pip install "curl_cffi==0.17.0"
+
+      - name: Decrypt committed data (boundary — plaintext on runner only)
+        env:
+          PRODUCTS_ENCRYPTION_KEY: ${{ secrets.PRODUCTS_ENCRYPTION_KEY }}
+          PRODUCTS_ENCRYPTION_KEY_PREVIOUS: ${{ secrets.PRODUCTS_ENCRYPTION_KEY_PREVIOUS }}
+        run: |
+          set -euo pipefail
+          # Sanitize the secret (same as check.yml): a pasted value often
+          # carries invisible junk; a base64 key uses ONLY A-Za-z0-9+/=.
+          PRODUCTS_ENCRYPTION_KEY="$(printf '%s' "${PRODUCTS_ENCRYPTION_KEY:-}" | tr -cd 'A-Za-z0-9+/=')"
+          PRODUCTS_ENCRYPTION_KEY="${PRODUCTS_ENCRYPTION_KEY#PRODUCTSENCRYPTIONKEY=}"
+          export PRODUCTS_ENCRYPTION_KEY
+          PRODUCTS_ENCRYPTION_KEY_PREVIOUS="$(printf '%s' "${PRODUCTS_ENCRYPTION_KEY_PREVIOUS:-}" | tr -cd 'A-Za-z0-9+/=')"
+          PRODUCTS_ENCRYPTION_KEY_PREVIOUS="${PRODUCTS_ENCRYPTION_KEY_PREVIOUS#PRODUCTSENCRYPTIONKEYPREVIOUS=}"
+          export PRODUCTS_ENCRYPTION_KEY_PREVIOUS
+          decrypt_one() { # $1 = .enc in, $2 = plaintext out
+            if openssl enc -d -aes-256-cbc -salt -pbkdf2 -iter 100000 -a \
+                 -pass env:PRODUCTS_ENCRYPTION_KEY -in "$1" -out "$2" 2>/dev/null; then
+              return 0
+            fi
+            if [ -n "${PRODUCTS_ENCRYPTION_KEY_PREVIOUS:-}" ]; then
+              PRODUCTS_ENCRYPTION_KEY="$PRODUCTS_ENCRYPTION_KEY_PREVIOUS" \
+                openssl enc -d -aes-256-cbc -salt -pbkdf2 -iter 100000 -a \
+                -pass env:PRODUCTS_ENCRYPTION_KEY -in "$1" -out "$2" 2>/dev/null
+            else
+              return 1
+            fi
+          }
+          test -f config/products.json.enc || { echo "ERROR: products.json.enc missing from repo"; exit 1; }
+          test -f data/store.json.enc     || { echo "ERROR: store.json.enc missing from repo"; exit 1; }
+          decrypt_one config/products.json.enc config/products.json
+          decrypt_one data/store.json.enc     data/store.json
+          # COUNT GUARD — a missing/failed decrypt must fail LOUDLY here,
+          # never let a 0-product scan run and record nothing.
+          COUNT="$(python3 -c "import json; print(len(json.load(open('config/products.json'))['products']))")"
+          echo "decrypted products: $COUNT"
+          [ "$COUNT" -gt 0 ] || { echo "ERROR: decrypted product list is empty"; exit 1; }
+          STORE_N="$(python3 -c "import json; print(len(json.load(open('data/store.json'))['products']))")"
+          echo "decrypted store entries: $STORE_N"
+          [ "$STORE_N" -gt 0 ] || { echo "ERROR: decrypted store is empty (baselines would be lost)"; exit 1; }
+
+      - name: Monitor scan shard
+        run: >
+          python3 tools/monitor_scan.py
+          --shard ${{ matrix.shard }} --of 4
+          --partial-out partial-${{ matrix.shard }}.json
+
+      - name: Upload shard partial
+        uses: actions/upload-artifact@v4
+        with:
+          name: partial-${{ matrix.shard }}
+          path: partial-${{ matrix.shard }}.json
+          retention-days: 7
+
+  merge:
+    needs: scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install fetcher
+        run: pip install "curl_cffi==0.17.0"
+
+      - name: Download shard partials
+        uses: actions/download-artifact@v4
+        with:
+          pattern: partial-*
+          path: partials
+          merge-multiple: true
+
+      - name: Merge partials into monitor status
+        run: python3 tools/monitor_scan.py --merge partials --results monitor-results.json
+
+      - name: Write blocked list for git-only rescue
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          full = json.load(open("monitor-results.json"))["results"]
+          st = json.load(open("meta/monitor-status.json"))
+          blocked = sorted(a for a, r in full.items() if r.get("status") == "blocked")
+          json.dump({"run_id": int(os.environ["RUN_ID"]),
+                     "run_at": st["run_at"], "blocked": blocked},
+                    open("meta/monitor-blocked.json", "w"))
+          print(f"blocked list: {len(blocked)} ids")
+          PY
+
+      - name: Upload full results as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: monitor-results
+          path: monitor-results.json
+          retention-days: 30
+
+      - name: Commit monitor status
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add meta/monitor-status.json meta/monitor-blocked.json
+          if git diff --cached --quiet; then
+            echo "monitor status unchanged"
+            exit 0
+          fi
+          git commit -m "monitor scan [skip ci]"
+          git pull --rebase --autostash origin main
+          git push
