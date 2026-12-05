@@ -1,11 +1,11 @@
 {
-  "run_at": "2026-12-05T11:57:58.029186+00:00",
-  "total": 4218,
-  "priced": 3873,
-  "blocked": 5,
+  "run_at": "2026-12-05T13:34:30.881179+00:00",
+  "total": 4464,
+  "priced": 4120,
+  "blocked": 0,
   "no_price": 0,
-  "out_of_stock": 340,
-  "priced_rate": 91.8,
+  "out_of_stock": 344,
+  "priced_rate": 92.3,
   "light_pages": 0,
   "light_rate": 0.0,
   "duration_secs": null,
@@ -113,6 +113,14 @@
       "price": 676.0,
       "drop_pct": 48.0,
       "url": "https://www.jumia.com.eg/defacto-man-slim-fit-trousers-sand-134188178.html"
+    },
+    {
+      "id": "jumia-134886852",
+      "name": "Slim Fit Jogger Men's Sweatpants",
+      "baseline": 1169.0,
+      "price": 619.0,
+      "drop_pct": 47.0,
+      "url": "https://www.jumia.com.eg/lc-waikiki-slim-fit-jogger-mens-sweatpants-134886852.html"
     },
     {
       "id": "jumia-134318638",
@@ -283,20 +291,20 @@
       "url": "https://www.jumia.com.eg/lc-waikiki-standard-fit-mens-joggers-with-zip-pockets-134880655.html"
     },
     {
-      "id": "jumia-134840403",
-      "name": "Polo Striped Men's T-Shirt",
-      "baseline": 1319.0,
-      "price": 869.0,
-      "drop_pct": 34.1,
-      "url": "https://www.jumia.com.eg/lc-waikiki-polo-striped-mens-t-shirt-134840403.html"
-    },
-    {
       "id": "jumia-133814911",
       "name": "Lc Waikiki Regular Fit Short Sleeve Mens Shirt",
       "baseline": 939.0,
       "price": 619.0,
       "drop_pct": 34.1,
       "url": "https://www.jumia.com.eg/lc-waikiki-regular-fit-short-sleeve-mens-shirt-133814911.html"
+    },
+    {
+      "id": "jumia-134840403",
+      "name": "Polo Striped Men's T-Shirt",
+      "baseline": 1319.0,
+      "price": 869.0,
+      "drop_pct": 34.1,
+      "url": "https://www.jumia.com.eg/lc-waikiki-polo-striped-mens-t-shirt-134840403.html"
     },
     {
       "id": "jumia-135293773",
@@ -377,22 +385,22 @@
   "light_by_shard": {
     "0": {
       "light": 0,
-      "total": 1055,
+      "total": 1116,
       "rate": 0.0
     },
     "1": {
       "light": 0,
-      "total": 1055,
+      "total": 1116,
       "rate": 0.0
     },
     "2": {
       "light": 0,
-      "total": 1054,
+      "total": 1116,
       "rate": 0.0
     },
     "3": {
       "light": 0,
-      "total": 1054,
+      "total": 1116,
       "rate": 0.0
     }
   }
