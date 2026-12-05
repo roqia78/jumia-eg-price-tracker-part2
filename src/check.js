@@ -123,7 +123,7 @@ let nextIndex = 0;
 const retryQueue = []; // products that hit a 403/429, retried after the cooldown
 
 async function processProduct(product) {
-  const { priceEgp, error } = await fetchSellingPrice(product);
+  const { priceEgp, availability, error } = await fetchSellingPrice(product);
   if (priceEgp == null) {
     if (error === 'http-403-blocked' || error === 'http-429-rate-limited') return 'blocked';
     if (error === 'redirected-out-of-stock') {
@@ -136,6 +136,17 @@ async function processProduct(product) {
     errors++;
     console.log(`ERROR ${product.id}: ${error || 'no price'}`);
     return 'error';
+  }
+  // 2026-12-05: the scraper returns availability from the page JSON-LD.
+  // A price on an out-of-stock page must NEVER be recorded or alerted
+  // (same rule the sweeper's live verification already enforces): mark
+  // the product OOS and stop — no price, no history, no baseline, no alert.
+  // Only an explicit 'out_of_stock' blocks; 'unknown' still records.
+  if (availability === 'out_of_stock') {
+    const rec0 = store.products[product.id] ?? (store.products[product.id] = { history: [] });
+    if (!rec0.outOfStockSince) rec0.outOfStockSince = new Date().toISOString();
+    console.log(`OOS ${product.id}: price ${priceEgp} ignored (JSON-LD OutOfStock)`);
+    return 'oos';
   }
   checked++;
   const now = new Date().toISOString();
