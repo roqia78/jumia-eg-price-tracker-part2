@@ -1,10 +1,10 @@
 {
-  "run_at": "2026-12-06T11:26:48.346663+00:00",
+  "run_at": "2026-12-06T12:20:38.258717+00:00",
   "total": 5140,
-  "priced": 4796,
+  "priced": 4794,
   "blocked": 0,
   "no_price": 0,
-  "out_of_stock": 344,
+  "out_of_stock": 346,
   "priced_rate": 93.3,
   "light_pages": 0,
   "light_rate": 0.0,
@@ -153,14 +153,6 @@
       "price": 402.5,
       "drop_pct": 50.0,
       "url": "https://www.jumia.com.eg/almas-incense-ashek-al.oud-30g-134354365.html"
-    },
-    {
-      "id": "jumia-135036487",
-      "name": "Deodorant Spray Raspberry Marshmellow  200 ml",
-      "baseline": 275.0,
-      "price": 137.5,
-      "drop_pct": 50.0,
-      "url": "https://www.jumia.com.eg/vacation-deodorant-spray-raspberry-marshmellow-200-ml-135036487.html"
     },
     {
       "id": "jumia-135074414",
