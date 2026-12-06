@@ -1,11 +1,11 @@
 {
-  "run_at": "2026-12-06T07:43:05.770965+00:00",
+  "run_at": "2026-12-06T09:23:03.445771+00:00",
   "total": 5140,
-  "priced": 4764,
-  "blocked": 0,
+  "priced": 4775,
+  "blocked": 1,
   "no_price": 0,
-  "out_of_stock": 376,
-  "priced_rate": 92.7,
+  "out_of_stock": 364,
+  "priced_rate": 92.9,
   "light_pages": 0,
   "light_rate": 0.0,
   "duration_secs": null,
@@ -67,12 +67,28 @@
       "url": "https://www.jumia.com.eg/fogg-napoleon-perfume-spray-for-men-120-ml-135273164.html"
     },
     {
+      "id": "jumia-134353762",
+      "name": "Solano Elixir Eau De Parfum for Men, 100ml, Long Lasting Luxury Men's Perfume, Oriental Woody Leathe",
+      "baseline": 830.0,
+      "price": 370.0,
+      "drop_pct": 55.4,
+      "url": "https://www.jumia.com.eg/sainte-valere-solano-elixir-eau-de-parfum-for-men-100ml-long-lasting-luxury-mens-perfume-oriental-woody-leather-fragrance-citrus-aromatic-vanilla-amber-musk-cedar-notes-strong-projection-premium-gift-134353762.html"
+    },
+    {
       "id": "jumia-135072332",
       "name": "Regular Fit Dobby Shirt For Men",
       "baseline": 1559.0,
       "price": 699.0,
       "drop_pct": 55.2,
       "url": "https://www.jumia.com.eg/lc-waikiki-regular-fit-dobby-shirt-for-men-135072332.html"
+    },
+    {
+      "id": "jumia-134643476",
+      "name": "Almas Mamoul Saadah 60g Premium Arabic Incense Bakhoor Oud Wood Accents with Soft Oriental Florals f",
+      "baseline": 1110.0,
+      "price": 500.0,
+      "drop_pct": 55.0,
+      "url": "https://www.jumia.com.eg/almas-perfumes-almas-mamoul-saadah-60g-premium-arabic-incense-bakhoor-oud-wood-accents-with-soft-oriental-florals-for-smart-electric-traditional-burner-home-fragrance-luxury-room-perfume-134643476.html"
     },
     {
       "id": "jumia-134810176",
@@ -97,6 +113,14 @@
       "price": 599.0,
       "drop_pct": 50.1,
       "url": "https://www.jumia.com.eg/generic-mini-smartphone-photo-printer-smart-instant-pocket-wireless-mini-printer-133844705.html"
+    },
+    {
+      "id": "jumia-134354365",
+      "name": "Incense Ashek Al.Oud 30g",
+      "baseline": 805.0,
+      "price": 402.5,
+      "drop_pct": 50.0,
+      "url": "https://www.jumia.com.eg/almas-incense-ashek-al.oud-30g-134354365.html"
     },
     {
       "id": "jumia-135036487",
@@ -345,6 +369,22 @@
       "price": 849.0,
       "drop_pct": 31.5,
       "url": "https://www.jumia.com.eg/lc-waikiki-casual-fit-mens-shirt-jacket-134379592.html"
+    },
+    {
+      "id": "jumia-135344795",
+      "name": "Na!Na!Na! Surprise Pencil Case",
+      "baseline": 129.0,
+      "price": 89.0,
+      "drop_pct": 31.0,
+      "url": "https://www.jumia.com.eg/generic-nanana-surprise-pencil-case-135344795.html"
+    },
+    {
+      "id": "jumia-135345528",
+      "name": "LOL Surprise! Pencil Case",
+      "baseline": 129.0,
+      "price": 89.0,
+      "drop_pct": 31.0,
+      "url": "https://www.jumia.com.eg/generic-lol-surprise-pencil-case-135345528.html"
     },
     {
       "id": "jumia-134986620",
