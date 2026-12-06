@@ -1,10 +1,10 @@
 {
-  "run_at": "2026-12-06T16:18:41.361672+00:00",
+  "run_at": "2026-12-06T17:22:52.733642+00:00",
   "total": 5140,
-  "priced": 4790,
-  "blocked": 0,
+  "priced": 4789,
+  "blocked": 2,
   "no_price": 0,
-  "out_of_stock": 350,
+  "out_of_stock": 349,
   "priced_rate": 93.2,
   "light_pages": 0,
   "light_rate": 0.0,
@@ -65,14 +65,6 @@
       "price": 259.0,
       "drop_pct": 74.1,
       "url": "https://www.jumia.com.eg/defacto-100-cotton-boxy-fit-crew-neck-back-printed-short-sleeve-brown-t-shirt-135228430.html"
-    },
-    {
-      "id": "jumia-134854904",
-      "name": "MKTOP MK-X50 8-in-1 Smartwatch Set - 2.20\" AMOLED Display with TWS Wireless Earbuds & Multiple Strap",
-      "baseline": 854.05,
-      "price": 279.0,
-      "drop_pct": 67.3,
-      "url": "https://www.jumia.com.eg/generic-mktop-mk-x50-8-in-1-smartwatch-set-2.20-amoled-display-with-tws-wireless-earbuds-multiple-straps-134854904.html"
     },
     {
       "id": "jumia-134887273",
@@ -153,14 +145,6 @@
       "price": 843.0,
       "drop_pct": 53.1,
       "url": "https://www.jumia.com.eg/lc-waikiki-710-loose-fit-mens-jeans-134810176.html"
-    },
-    {
-      "id": "jumia-134088630",
-      "name": "Man Young Woven Top - Ecru",
-      "baseline": 1299.0,
-      "price": 616.0,
-      "drop_pct": 52.6,
-      "url": "https://www.jumia.com.eg/defacto-man-young-woven-top-ecru-134088630.html"
     },
     {
       "id": "jumia-133844705",
@@ -329,6 +313,14 @@
       "price": 570.0,
       "drop_pct": 36.6,
       "url": "https://www.jumia.com.eg/defacto-regular-fit-open-collar-summer-short-sleeve-shirt-135066025.html"
+    },
+    {
+      "id": "jumia-133778603",
+      "name": "BH-T19 TWS Wireless Earbuds, Bluetooth 5.3, IPX4, Type-C, 4H Playtime, 300mAh Charging Case, White",
+      "baseline": 1565.0,
+      "price": 1009.0,
+      "drop_pct": 35.5,
+      "url": "https://www.jumia.com.eg/choetech-bh-t19-tws-wireless-earbuds-bluetooth-5.3-ipx4-type-c-4h-playtime-300mah-charging-case-white-133778603.html"
     },
     {
       "id": "jumia-135157040",
