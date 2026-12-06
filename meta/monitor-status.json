@@ -1,10 +1,10 @@
 {
-  "run_at": "2026-12-06T02:50:47.433028+00:00",
-  "total": 5070,
-  "priced": 4703,
+  "run_at": "2026-12-06T04:26:34.958908+00:00",
+  "total": 5139,
+  "priced": 4771,
   "blocked": 0,
   "no_price": 0,
-  "out_of_stock": 367,
+  "out_of_stock": 368,
   "priced_rate": 92.8,
   "light_pages": 0,
   "light_rate": 0.0,
@@ -347,14 +347,6 @@
       "url": "https://www.jumia.com.eg/lc-waikiki-casual-fit-mens-shirt-jacket-134379592.html"
     },
     {
-      "id": "jumia-134318614",
-      "name": "Men's Velcro Sandals",
-      "baseline": 959.0,
-      "price": 659.0,
-      "drop_pct": 31.3,
-      "url": "https://www.jumia.com.eg/lc-waikiki-mens-velcro-sandals-134318614.html"
-    },
-    {
       "id": "jumia-134986620",
       "name": "Regular Fit Soft Touch Men's Sweatpants",
       "baseline": 1169.0,
@@ -385,22 +377,22 @@
   "light_by_shard": {
     "0": {
       "light": 0,
-      "total": 1268,
+      "total": 1285,
       "rate": 0.0
     },
     "1": {
       "light": 0,
-      "total": 1268,
+      "total": 1285,
       "rate": 0.0
     },
     "2": {
       "light": 0,
-      "total": 1267,
+      "total": 1285,
       "rate": 0.0
     },
     "3": {
       "light": 0,
-      "total": 1267,
+      "total": 1284,
       "rate": 0.0
     }
   }
