@@ -1,11 +1,11 @@
 {
-  "run_at": "2026-12-06T12:20:38.258717+00:00",
+  "run_at": "2026-12-06T13:26:32.245256+00:00",
   "total": 5140,
-  "priced": 4794,
+  "priced": 4784,
   "blocked": 0,
   "no_price": 0,
-  "out_of_stock": 346,
-  "priced_rate": 93.3,
+  "out_of_stock": 356,
+  "priced_rate": 93.1,
   "light_pages": 0,
   "light_rate": 0.0,
   "duration_secs": null,
@@ -41,6 +41,30 @@
       "price": 145.0,
       "drop_pct": 79.3,
       "url": "https://www.jumia.com.eg/defacto-knitted-short-sleeve-t-shirt-aqua-134257745.html"
+    },
+    {
+      "id": "jumia-134188178",
+      "name": "Man Slim Fit Trousers - SAND",
+      "baseline": 1299.0,
+      "price": 289.0,
+      "drop_pct": 77.8,
+      "url": "https://www.jumia.com.eg/defacto-man-slim-fit-trousers-sand-134188178.html"
+    },
+    {
+      "id": "jumia-134594628",
+      "name": "Man Young Woven Top - Orange",
+      "baseline": 999.0,
+      "price": 259.0,
+      "drop_pct": 74.1,
+      "url": "https://www.jumia.com.eg/defacto-man-young-woven-top-orange-134594628.html"
+    },
+    {
+      "id": "jumia-135228430",
+      "name": "%100 Cotton Boxy Fit Crew Neck Back Printed Short Sleeve Brown T-Shirt",
+      "baseline": 999.0,
+      "price": 259.0,
+      "drop_pct": 74.1,
+      "url": "https://www.jumia.com.eg/defacto-100-cotton-boxy-fit-crew-neck-back-printed-short-sleeve-brown-t-shirt-135228430.html"
     },
     {
       "id": "jumia-134887273",
@@ -163,14 +187,6 @@
       "url": "https://www.jumia.com.eg/lc-waikiki-crew-neck-mens-t-shirt-135074414.html"
     },
     {
-      "id": "jumia-134188178",
-      "name": "Man Slim Fit Trousers - SAND",
-      "baseline": 1299.0,
-      "price": 676.0,
-      "drop_pct": 48.0,
-      "url": "https://www.jumia.com.eg/defacto-man-slim-fit-trousers-sand-134188178.html"
-    },
-    {
       "id": "jumia-134318638",
       "name": "Crew Neck Mikanos Printed Men's T-Shirt",
       "baseline": 519.0,
@@ -275,28 +291,12 @@
       "url": "https://www.jumia.com.eg/lc-waikiki-mens-standard-molded-striped-shorts-dark-blue-129945071.html"
     },
     {
-      "id": "jumia-135228430",
-      "name": "%100 Cotton Boxy Fit Crew Neck Back Printed Short Sleeve Brown T-Shirt",
-      "baseline": 999.0,
-      "price": 612.0,
-      "drop_pct": 38.7,
-      "url": "https://www.jumia.com.eg/defacto-100-cotton-boxy-fit-crew-neck-back-printed-short-sleeve-brown-t-shirt-135228430.html"
-    },
-    {
       "id": "jumia-120517243",
       "name": "Son Visage Miss Visage for Women Eau de Parfum – Elegant Feminine Fragrance with Floral & Warm Notes",
       "baseline": 810.0,
       "price": 499.0,
       "drop_pct": 38.4,
       "url": "https://www.jumia.com.eg/son-visage-son-visage-miss-visage-for-women-eau-de-parfum-elegant-feminine-fragrance-with-floral-warm-notes-edp-100ml-120517243.html"
-    },
-    {
-      "id": "jumia-134594628",
-      "name": "Man Young Woven Top - Orange",
-      "baseline": 999.0,
-      "price": 616.0,
-      "drop_pct": 38.3,
-      "url": "https://www.jumia.com.eg/defacto-man-young-woven-top-orange-134594628.html"
     },
     {
       "id": "jumia-134823235",
