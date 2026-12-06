@@ -1,11 +1,11 @@
 {
-  "run_at": "2026-12-06T09:23:03.445771+00:00",
+  "run_at": "2026-12-06T10:22:41.468288+00:00",
   "total": 5140,
-  "priced": 4775,
-  "blocked": 1,
+  "priced": 4798,
+  "blocked": 0,
   "no_price": 0,
-  "out_of_stock": 364,
-  "priced_rate": 92.9,
+  "out_of_stock": 342,
+  "priced_rate": 93.3,
   "light_pages": 0,
   "light_rate": 0.0,
   "duration_secs": null,
@@ -67,12 +67,36 @@
       "url": "https://www.jumia.com.eg/fogg-napoleon-perfume-spray-for-men-120-ml-135273164.html"
     },
     {
+      "id": "jumia-134353760",
+      "name": "Lily Rose, Eau de Parfum for Women, 100ml, Long Lasting Floral Fruity Tropical Perfume, Mango, Cocon",
+      "baseline": 830.0,
+      "price": 370.0,
+      "drop_pct": 55.4,
+      "url": "https://www.jumia.com.eg/sainte-valere-lily-rose-eau-de-parfum-for-women-100ml-long-lasting-floral-fruity-tropical-perfume-mango-coconut-water-orange-blossom-bergamot-ylang-ylang-tuberose-jasmine-bourbon-vanilla-white-musk-cedarwood-luxury-womens-fragrance-134353760.html"
+    },
+    {
+      "id": "jumia-134354147",
+      "name": "AMEER AL OUD SPECIAL EDITION Eau De Perfum for Unisex 100ml",
+      "baseline": 1255.0,
+      "price": 560.0,
+      "drop_pct": 55.4,
+      "url": "https://www.jumia.com.eg/almas-ameer-al-oud-special-edition-eau-de-perfum-for-unisex-100ml-134354147.html"
+    },
+    {
       "id": "jumia-134353762",
       "name": "Solano Elixir Eau De Parfum for Men, 100ml, Long Lasting Luxury Men's Perfume, Oriental Woody Leathe",
       "baseline": 830.0,
       "price": 370.0,
       "drop_pct": 55.4,
       "url": "https://www.jumia.com.eg/sainte-valere-solano-elixir-eau-de-parfum-for-men-100ml-long-lasting-luxury-mens-perfume-oriental-woody-leather-fragrance-citrus-aromatic-vanilla-amber-musk-cedar-notes-strong-projection-premium-gift-134353762.html"
+    },
+    {
+      "id": "jumia-134353786",
+      "name": "AMEER AL OUD  Eau De Perfum for Unisex 100ml",
+      "baseline": 1255.0,
+      "price": 560.0,
+      "drop_pct": 55.4,
+      "url": "https://www.jumia.com.eg/almas-ameer-al-oud-eau-de-perfum-for-unisex-100ml-134353786.html"
     },
     {
       "id": "jumia-135072332",
@@ -113,6 +137,14 @@
       "price": 599.0,
       "drop_pct": 50.1,
       "url": "https://www.jumia.com.eg/generic-mini-smartphone-photo-printer-smart-instant-pocket-wireless-mini-printer-133844705.html"
+    },
+    {
+      "id": "jumia-134352125",
+      "name": "Incense Oud Azraq 30g",
+      "baseline": 805.0,
+      "price": 402.5,
+      "drop_pct": 50.0,
+      "url": "https://www.jumia.com.eg/almas-incense-oud-azraq-30g-134352125.html"
     },
     {
       "id": "jumia-134354365",
@@ -169,6 +201,22 @@
       "price": 249.0,
       "drop_pct": 44.7,
       "url": "https://www.jumia.com.eg/generic-happy-cute-doll-with-glasses-music-and-lights-135285761.html"
+    },
+    {
+      "id": "jumia-134352132",
+      "name": "Incense MABTHOOTH SOMO AL OUD 40g",
+      "baseline": 805.0,
+      "price": 450.0,
+      "drop_pct": 44.1,
+      "url": "https://www.jumia.com.eg/almas-incense-mabthooth-somo-al-oud-40g-134352132.html"
+    },
+    {
+      "id": "jumia-134353093",
+      "name": "Incense AMEER AL OUD 40g",
+      "baseline": 805.0,
+      "price": 450.0,
+      "drop_pct": 44.1,
+      "url": "https://www.jumia.com.eg/almas-incense-ameer-al-oud-40g-134353093.html"
     },
     {
       "id": "jumia-135067403",
@@ -265,14 +313,6 @@
       "price": 799.0,
       "drop_pct": 38.0,
       "url": "https://www.jumia.com.eg/lc-waikiki-regular-fit-mens-crinkle-shirt-134823235.html"
-    },
-    {
-      "id": "jumia-135067694",
-      "name": "Defacto Pile Detail Pocketed Gabardine Skirt Girls'",
-      "baseline": 239.0,
-      "price": 149.0,
-      "drop_pct": 37.7,
-      "url": "https://www.jumia.com.eg/defacto-pile-detail-pocketed-gabardine-skirt-girls-135067694.html"
     },
     {
       "id": "jumia-134668233",
