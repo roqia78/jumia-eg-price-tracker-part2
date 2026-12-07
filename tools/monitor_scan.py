@@ -73,7 +73,7 @@ BLOCK_MARKERS = (
 # Priced entries: price must match within PRICE_TOLERANCE.
 # out_of_stock entry: page must redirect off its slug (dead listing).
 GOLDEN = {
-    "jumia-generic-tower-building-blocks-for-kids-103257469": ("https://www.jumia.com.eg/generic-tower-building-blocks-for-kids-103257469.html", "priced", 200.0),
+    "jumia-generic-tower-building-blocks-for-kids-103257469": ("https://www.jumia.com.eg/generic-tower-building-blocks-for-kids-103257469.html", "out_of_stock", None),  # AUTO-FLIP 2026-12-07: two consecutive reads (runs 47929638796, 47941321946)
     "jumia-135127340": ("https://www.jumia.com.eg/defacto-100-cotton-basic-t-shirt-135127340.html", "priced", 646.0),
     "jumia-cogo-station-building-blocks-playset-city-series-464-pcs-4105-53096444": ("https://www.jumia.com.eg/cogo-station-building-blocks-playset-city-series-464-pcs-4105-53096444.html", "priced", 1346.0),
     "jumia-135093417": ("https://www.jumia.com.eg/lc-waikiki-loose-fit-shirt-collar-mens-suede-coat-135093417.html", "priced", 2769.0),

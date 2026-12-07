@@ -1,13 +1,17 @@
 {
- "pending": {
-  "jumia-generic-tower-building-blocks-for-kids-103257469": {
-   "status": "out_of_stock",
+ "pending": {},
+ "flips": [
+  {
+   "id": "jumia-generic-tower-building-blocks-for-kids-103257469",
+   "expected": "out_of_stock",
    "price": null,
-   "run_id": "47929638796",
-   "at": "2026-12-07T22:03:00.243533+00:00"
+   "date": "2026-12-07",
+   "runs": [
+    "47929638796",
+    "47941321946"
+   ]
   }
- },
- "flips": [],
+ ],
  "pinned": {},
  "retired": [],
  "pins": []
