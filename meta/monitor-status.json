@@ -1,11 +1,11 @@
 {
-  "run_at": "2026-12-07T03:28:11.416568+00:00",
+  "run_at": "2026-12-07T04:44:27.321515+00:00",
   "total": 5140,
-  "priced": 4790,
-  "blocked": 1,
+  "priced": 4787,
+  "blocked": 2,
   "no_price": 0,
-  "out_of_stock": 349,
-  "priced_rate": 93.2,
+  "out_of_stock": 351,
+  "priced_rate": 93.1,
   "light_pages": 0,
   "light_rate": 0.0,
   "duration_secs": null,
@@ -201,14 +201,6 @@
       "price": 402.5,
       "drop_pct": 50.0,
       "url": "https://www.jumia.com.eg/almas-incense-ashek-al.oud-30g-134354365.html"
-    },
-    {
-      "id": "jumia-135127887",
-      "name": "Woven Strapless Midi Dress",
-      "baseline": 509.0,
-      "price": 259.0,
-      "drop_pct": 49.1,
-      "url": "https://www.jumia.com.eg/defacto-woven-strapless-midi-dress-135127887.html"
     },
     {
       "id": "jumia-135074414",
