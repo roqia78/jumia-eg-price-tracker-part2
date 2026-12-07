@@ -21,8 +21,8 @@ jobs:
           active=$(gh api "repos/${{ github.repository }}/actions/workflows/monitor.yml/runs?per_page=5" --jq '[.workflow_runs[] | select(.status=="in_progress" or .status=="queued")] | length')
           if [ "$active" -gt 0 ]; then echo "monitor run active - skip"; exit 0; fi
           latest=$(gh api "repos/${{ github.repository }}/actions/workflows/monitor.yml/runs?per_page=1" --jq '.workflow_runs[0].created_at // empty')
-          if [ -z "$latest" ]; then echo "no monitor runs found - dispatching"; gh workflow run monitor.yml --ref main; exit 0; fi
+          if [ -z "$latest" ]; then echo "no monitor runs found - dispatching"; gh workflow run monitor.yml --ref main --repo ${{ github.repository }}; exit 0; fi
           now=$(date -u +%s); last=$(date -u -d "$latest" +%s); age=$(( (now-last)/60 ))
           echo "latest monitor run: $latest (${age}m ago)"
-          if [ "$age" -ge 75 ]; then echo "overdue - dispatching"; gh workflow run monitor.yml --ref main; else echo "not overdue - skip"; fi
+          if [ "$age" -ge 75 ]; then echo "overdue - dispatching"; gh workflow run monitor.yml --ref main --repo ${{ github.repository }}; else echo "not overdue - skip"; fi
 # Jumia mirror of market-notes distributor (2026-12-07): hourly monitor, dispatch if >75 min late
