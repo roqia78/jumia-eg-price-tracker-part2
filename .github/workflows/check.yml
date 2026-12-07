@@ -156,6 +156,10 @@ jobs:
             python3 tools/enc2.py encrypt --armor data/alerts-outbox.json data/alerts-outbox.json.enc
             rm -f data/alerts-outbox.json
           fi
+          # Split the re-encrypted store (ENC1 flip): parts +
+          # manifest land in data/ beside store.json.enc, so the next
+          # round's guarded assemble step finds them.
+          python3 tools/split.py split data/store.json.enc data/
           # The decrypted product list is runner-only; delete it too so no
           # later step can commit it by accident.
           rm -f config/products.json
@@ -168,7 +172,7 @@ jobs:
         run: |
           git config user.name "roqia78"
           git config user.email "roqiastore.drcare@gmail.com"
-          git add -f data/store.json.enc || true
+          git add -f data/store.json.enc.part* data/store.json.enc.manifest.json || true
           git add -f data/alerts-outbox.json.enc || true
           if git diff --cached --quiet; then
             echo "No changes to commit"
