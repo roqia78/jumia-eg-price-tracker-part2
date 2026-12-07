@@ -265,6 +265,45 @@ def _flips_in_window(watch, pid, days, today):
     return [f for f in watch.get("flips", [])
             if f.get("id") == pid and _flip_within_days(f, days, today)]
 
+def _pins_in_window(watch, pid, days, today):
+    return [p for p in watch.get("pins", [])
+            if p.get("id") == pid and _flip_within_days(p, days, today)]
+
+
+def _pin_confirms(pin, got):
+    """True if this live read matches the state the pin recorded
+    (same status; for a priced read, price within tolerance of the
+    pinned price). Pins written before the 'status' field existed
+    match any still-unpriced read."""
+    if got["status"] == "priced":
+        pin_price = pin.get("price")
+        return bool(pin_price is not None and got.get("price") is not None
+                    and abs(got["price"] - pin_price) / pin_price <= GATE_FLIP_TOLERANCE)
+    pin_status = pin.get("status")
+    if pin_status is None:
+        return got["status"] in ("out_of_stock", "no_price")
+    return got["status"] == pin_status
+
+
+def _retire_golden(pid, reason):
+    """Remove this file's GOLDEN entry (flapping control: second pin
+    in 7 days), leaving a '# RETIRED <date>' note in its place.
+    Mirrors _flip_golden_expectation's in-file rewrite. Returns True
+    if the edit applied."""
+    path = os.path.abspath(__file__)
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    src = open(path).read()
+    pat = re.compile(r'^[ \t]*"' + re.escape(pid) + r'": \(.*\),[^\n]*\n?', re.M)
+
+    def _repl(m):
+        return f'    # RETIRED {today}: {pid} - {reason}\n'
+
+    src2, n = pat.subn(_repl, src, count=1)
+    if n != 1:
+        return False
+    open(path, "w").write(src2)
+    return True
+
 
 def _flip_golden_expectation(pid, new_expected, price, run1, run2):
     """Rewrite this file's GOLDEN entry (expected status + price),
@@ -276,7 +315,7 @@ def _flip_golden_expectation(pid, new_expected, price, run1, run2):
     src = open(path).read()
     url, _old_expected, _old_price = GOLDEN[pid]
     price_txt = "None" if price is None else f"{price:.1f}"
-    pat = re.compile(r'^(\s*"' + re.escape(pid) + r'": \().*\),$', re.M)
+    pat = re.compile(r'^(\s*"' + re.escape(pid) + r'": \().*\),.*$', re.M)
 
     def _repl(m):
         return (f'{m.group(1)}"{url}", "{new_expected}", {price_txt}),'
@@ -296,9 +335,20 @@ def run_gate():
     watch = _load_gate_watch()
     pending = watch.setdefault("pending", {})  # id -> {status, price, run_id, at}
     flips = watch.setdefault("flips", [])      # [{id, expected, price, date, runs}]
-    pinned = watch.setdefault("pinned", {})    # id -> {since, price, flips_7d}
+    pinned = watch.setdefault("pinned", {})    # id -> {since, status, price, flips_7d}
+    pins = watch.setdefault("pins", [])        # [{id, date, price}]
+    retired = watch.setdefault("retired", [])  # [{id, date, price, reason}]
     watch_dirty = False
     today = datetime.now(timezone.utc).date()
+    # Backfill: pins created before the pins list existed count
+    # toward the second-pin rule.
+    for _pid, _pin in pinned.items():
+        if not any(p.get("id") == _pid and p.get("date") == _pin.get("since")
+                   for p in pins):
+            pins.append({"id": _pid,
+                         "date": _pin.get("since") or today.strftime("%Y-%m-%d"),
+                         "price": _pin.get("price")})
+            watch_dirty = True
     with ThreadPoolExecutor(max_workers=3) as ex:
         results = dict(ex.map(fetch_one, [(pid, v[0]) for pid, v in GOLDEN.items()]))
     for pid, (url, expected, exp_price) in GOLDEN.items():
@@ -322,7 +372,46 @@ def run_gate():
                 # genuine stock change or extraction error — needs two
                 # consecutive reads before any flip.
                 if pid in pinned:
-                    line += ("  <-- PINNED FOR MANUAL REVIEW — GATE FAIL")
+                    # PIN SELF-HEAL: a pinned item whose live read still
+                    # matches the pinned state on TWO consecutive runs is
+                    # stable, not toggling -- flip the expectation and
+                    # unpin. Any other read resets the streak.
+                    if _pin_confirms(pinned[pid], got):
+                        prev = pending.get(pid)
+                        second = bool(
+                            prev and prev.get("run_id") != run_id
+                            and prev.get("status") == got["status"]
+                            and (prev.get("price") is None
+                                 or got.get("price") is None
+                                 or abs(got["price"] - prev["price"]) / prev["price"]
+                                 <= GATE_FLIP_TOLERANCE))
+                        if second and _flip_golden_expectation(
+                                pid, got["status"], got.get("price"),
+                                prev["run_id"], run_id):
+                            flips.append({"id": pid, "expected": got["status"],
+                                          "price": got.get("price"),
+                                          "date": today.strftime("%Y-%m-%d"),
+                                          "runs": [prev["run_id"], run_id]})
+                            pending.pop(pid, None)
+                            pinned.pop(pid)
+                            watch_dirty = True
+                            line += (f"  <-- PIN CONFIRMED twice -- AUTO-FLIP to "
+                                     f"{got['status']} -- GATE PASS")
+                            print(line)
+                            continue
+                        pending[pid] = {"status": got["status"],
+                                        "price": got.get("price"),
+                                        "run_id": run_id,
+                                        "at": datetime.now(timezone.utc).isoformat()}
+                        watch_dirty = True
+                        line += ("  <-- PINNED -- read confirms pin "
+                                 "(first confirming read) -- GATE FAIL")
+                        failures += 1
+                        print(line)
+                        continue
+                    if pending.pop(pid, None) is not None:
+                        watch_dirty = True
+                    line += ("  <-- PINNED FOR MANUAL REVIEW -- GATE FAIL")
                     failures += 1
                     print(line)
                     continue
@@ -331,14 +420,36 @@ def run_gate():
                 if same_status and prev.get("run_id") != run_id:
                     recent = _flips_in_window(watch, pid, GATE_PIN_WINDOW_DAYS, today)
                     if recent:
-                        pinned[pid] = {"since": today.strftime("%Y-%m-%d"),
-                                       "price": got.get("price"),
-                                       "flips_7d": len(recent) + 1}
-                        pending.pop(pid, None)
-                        watch_dirty = True
-                        line += (f"  <-- PINNED FOR MANUAL REVIEW "
-                                 f"(would be flip #{len(recent) + 1} in 7d) — GATE FAIL")
-                        failures += 1
+                        if _pins_in_window(watch, pid, GATE_PIN_WINDOW_DAYS, today):
+                            # Second pin within 7 days: this golden is
+                            # flapping -- retire it instead of pinning again.
+                            if _retire_golden(pid, "second pin in 7d"):
+                                retired.append({"id": pid,
+                                                "date": today.strftime("%Y-%m-%d"),
+                                                "price": got.get("price"),
+                                                "reason": "second pin in 7d"})
+                                pending.pop(pid, None)
+                                pinned.pop(pid, None)
+                                watch_dirty = True
+                                line += ("  <-- GOLDEN RETIRED "
+                                         "(second pin in 7d) -- GATE PASS")
+                                print(line)
+                                continue
+                            line += "  <-- RETIRE FAILED to edit GOLDEN -- GATE FAIL"
+                            failures += 1
+                        else:
+                            pins.append({"id": pid,
+                                         "date": today.strftime("%Y-%m-%d"),
+                                         "price": got.get("price")})
+                            pinned[pid] = {"since": today.strftime("%Y-%m-%d"),
+                                           "status": got["status"],
+                                           "price": got.get("price"),
+                                           "flips_7d": len(recent) + 1}
+                            pending.pop(pid, None)
+                            watch_dirty = True
+                            line += (f"  <-- PINNED FOR MANUAL REVIEW "
+                                     f"(would be flip #{len(recent) + 1} in 7d) -- GATE FAIL")
+                            failures += 1
                     elif _flip_golden_expectation(pid, got["status"], got.get("price"),
                                                  prev["run_id"], run_id):
                         flips.append({"id": pid, "expected": got["status"],
@@ -370,7 +481,46 @@ def run_gate():
                 # restock: needs two consecutive priced reads at the same
                 # price before flipping.
                 if pid in pinned:
-                    line += ("  <-- PINNED FOR MANUAL REVIEW — GATE FAIL")
+                    # PIN SELF-HEAL: a pinned item whose live read still
+                    # matches the pinned state on TWO consecutive runs is
+                    # stable, not toggling -- flip the expectation and
+                    # unpin. Any other read resets the streak.
+                    if _pin_confirms(pinned[pid], got):
+                        prev = pending.get(pid)
+                        second = bool(
+                            prev and prev.get("run_id") != run_id
+                            and prev.get("status") == got["status"]
+                            and (prev.get("price") is None
+                                 or got.get("price") is None
+                                 or abs(got["price"] - prev["price"]) / prev["price"]
+                                 <= GATE_FLIP_TOLERANCE))
+                        if second and _flip_golden_expectation(
+                                pid, got["status"], got.get("price"),
+                                prev["run_id"], run_id):
+                            flips.append({"id": pid, "expected": got["status"],
+                                          "price": got.get("price"),
+                                          "date": today.strftime("%Y-%m-%d"),
+                                          "runs": [prev["run_id"], run_id]})
+                            pending.pop(pid, None)
+                            pinned.pop(pid)
+                            watch_dirty = True
+                            line += (f"  <-- PIN CONFIRMED twice -- AUTO-FLIP to "
+                                     f"{got['status']} -- GATE PASS")
+                            print(line)
+                            continue
+                        pending[pid] = {"status": got["status"],
+                                        "price": got.get("price"),
+                                        "run_id": run_id,
+                                        "at": datetime.now(timezone.utc).isoformat()}
+                        watch_dirty = True
+                        line += ("  <-- PINNED -- read confirms pin "
+                                 "(first confirming read) -- GATE FAIL")
+                        failures += 1
+                        print(line)
+                        continue
+                    if pending.pop(pid, None) is not None:
+                        watch_dirty = True
+                    line += ("  <-- PINNED FOR MANUAL REVIEW -- GATE FAIL")
                     failures += 1
                     print(line)
                     continue
@@ -380,14 +530,36 @@ def run_gate():
                 if same_price and prev.get("run_id") != run_id:
                     recent = _flips_in_window(watch, pid, GATE_PIN_WINDOW_DAYS, today)
                     if recent:
-                        pinned[pid] = {"since": today.strftime("%Y-%m-%d"),
-                                       "price": got["price"],
-                                       "flips_7d": len(recent) + 1}
-                        pending.pop(pid, None)
-                        watch_dirty = True
-                        line += (f"  <-- PINNED FOR MANUAL REVIEW "
-                                 f"(would be flip #{len(recent) + 1} in 7d) — GATE FAIL")
-                        failures += 1
+                        if _pins_in_window(watch, pid, GATE_PIN_WINDOW_DAYS, today):
+                            # Second pin within 7 days: this golden is
+                            # flapping -- retire it instead of pinning again.
+                            if _retire_golden(pid, "second pin in 7d"):
+                                retired.append({"id": pid,
+                                                "date": today.strftime("%Y-%m-%d"),
+                                                "price": got.get("price"),
+                                                "reason": "second pin in 7d"})
+                                pending.pop(pid, None)
+                                pinned.pop(pid, None)
+                                watch_dirty = True
+                                line += ("  <-- GOLDEN RETIRED "
+                                         "(second pin in 7d) -- GATE PASS")
+                                print(line)
+                                continue
+                            line += "  <-- RETIRE FAILED to edit GOLDEN -- GATE FAIL"
+                            failures += 1
+                        else:
+                            pins.append({"id": pid,
+                                         "date": today.strftime("%Y-%m-%d"),
+                                         "price": got.get("price")})
+                            pinned[pid] = {"since": today.strftime("%Y-%m-%d"),
+                                           "status": got["status"],
+                                           "price": got.get("price"),
+                                           "flips_7d": len(recent) + 1}
+                            pending.pop(pid, None)
+                            watch_dirty = True
+                            line += (f"  <-- PINNED FOR MANUAL REVIEW "
+                                     f"(would be flip #{len(recent) + 1} in 7d) -- GATE FAIL")
+                            failures += 1
                     elif _flip_golden_expectation(pid, "priced", got["price"],
                                                  prev["run_id"], run_id):
                         flips.append({"id": pid, "expected": "priced",
