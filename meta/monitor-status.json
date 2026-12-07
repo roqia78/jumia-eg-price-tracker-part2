@@ -1,10 +1,10 @@
 {
-  "run_at": "2026-12-07T01:44:12.728794+00:00",
+  "run_at": "2026-12-07T03:28:11.416568+00:00",
   "total": 5140,
-  "priced": 4788,
-  "blocked": 0,
+  "priced": 4790,
+  "blocked": 1,
   "no_price": 0,
-  "out_of_stock": 352,
+  "out_of_stock": 349,
   "priced_rate": 93.2,
   "light_pages": 0,
   "light_rate": 0.0,
@@ -67,14 +67,6 @@
       "url": "https://www.jumia.com.eg/defacto-100-cotton-boxy-fit-crew-neck-back-printed-short-sleeve-brown-t-shirt-135228430.html"
     },
     {
-      "id": "jumia-134513184",
-      "name": "LC Waikiki Crew Neck Patterned Baby Girl's Dress",
-      "baseline": 819.0,
-      "price": 269.0,
-      "drop_pct": 67.2,
-      "url": "https://www.jumia.com.eg/lc-waikiki-crew-neck-patterned-baby-girls-dress-134513184.html"
-    },
-    {
       "id": "jumia-134887273",
       "name": "Relaxed Fit Men's Sweatpants",
       "baseline": 1689.0,
@@ -97,6 +89,14 @@
       "price": 149.0,
       "drop_pct": 59.7,
       "url": "https://www.jumia.com.eg/fogg-napoleon-perfume-spray-for-men-120-ml-135273164.html"
+    },
+    {
+      "id": "jumia-134833732",
+      "name": "Lc Waikiki Mens Regular Fit Poplin Shirt",
+      "baseline": 1429.0,
+      "price": 579.0,
+      "drop_pct": 59.5,
+      "url": "https://www.jumia.com.eg/lc-waikiki-mens-regular-fit-poplin-shirt-134833732.html"
     },
     {
       "id": "jumia-134353760",
@@ -131,12 +131,12 @@
       "url": "https://www.jumia.com.eg/almas-ameer-al-oud-eau-de-perfum-for-unisex-100ml-134353786.html"
     },
     {
-      "id": "jumia-135072332",
-      "name": "Regular Fit Dobby Shirt For Men",
-      "baseline": 1559.0,
-      "price": 699.0,
-      "drop_pct": 55.2,
-      "url": "https://www.jumia.com.eg/lc-waikiki-regular-fit-dobby-shirt-for-men-135072332.html"
+      "id": "jumia-134195779",
+      "name": "LC Waikiki Man Trousers",
+      "baseline": 1229.0,
+      "price": 549.0,
+      "drop_pct": 55.3,
+      "url": "https://www.jumia.com.eg/lc-waikiki-man-trousers-134195779.html"
     },
     {
       "id": "jumia-134643476",
@@ -145,6 +145,14 @@
       "price": 500.0,
       "drop_pct": 55.0,
       "url": "https://www.jumia.com.eg/almas-perfumes-almas-mamoul-saadah-60g-premium-arabic-incense-bakhoor-oud-wood-accents-with-soft-oriental-florals-for-smart-electric-traditional-burner-home-fragrance-luxury-room-perfume-134643476.html"
+    },
+    {
+      "id": "jumia-134246010",
+      "name": "Crew Neck One Piece Printed Jersey Men's T-Shirt",
+      "baseline": 839.0,
+      "price": 389.0,
+      "drop_pct": 53.6,
+      "url": "https://www.jumia.com.eg/lc-waikiki-crew-neck-one-piece-printed-jersey-mens-t-shirt-134246010.html"
     },
     {
       "id": "jumia-134810176",
@@ -161,6 +169,14 @@
       "price": 616.0,
       "drop_pct": 52.6,
       "url": "https://www.jumia.com.eg/defacto-man-young-woven-top-ecru-134088630.html"
+    },
+    {
+      "id": "jumia-134156476",
+      "name": "710 Loose Fit Men's Jean",
+      "baseline": 1559.0,
+      "price": 769.0,
+      "drop_pct": 50.7,
+      "url": "https://www.jumia.com.eg/lc-waikiki-710-loose-fit-mens-jean-134156476.html"
     },
     {
       "id": "jumia-133844705",
@@ -201,6 +217,14 @@
       "price": 249.0,
       "drop_pct": 48.1,
       "url": "https://www.jumia.com.eg/lc-waikiki-crew-neck-mens-t-shirt-135074414.html"
+    },
+    {
+      "id": "jumia-134379371",
+      "name": "Long Sleeve Collared Neck Men's Shirt",
+      "baseline": 1689.0,
+      "price": 899.0,
+      "drop_pct": 46.8,
+      "url": "https://www.jumia.com.eg/lc-waikiki-long-sleeve-collared-neck-mens-shirt-134379371.html"
     },
     {
       "id": "jumia-134318638",
