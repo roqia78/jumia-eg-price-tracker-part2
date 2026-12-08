@@ -1,10 +1,10 @@
 {
-  "run_at": "2026-12-08T12:28:20.050678+00:00",
+  "run_at": "2026-12-08T13:49:06.212145+00:00",
   "total": 5144,
-  "priced": 4649,
+  "priced": 4651,
   "blocked": 0,
   "no_price": 0,
-  "out_of_stock": 495,
+  "out_of_stock": 493,
   "priced_rate": 90.4,
   "light_pages": 0,
   "light_rate": 0.0,
@@ -57,14 +57,6 @@
       "price": 259.0,
       "drop_pct": 74.1,
       "url": "https://www.jumia.com.eg/defacto-100-cotton-boxy-fit-crew-neck-back-printed-short-sleeve-brown-t-shirt-135228430.html"
-    },
-    {
-      "id": "jumia-134594628",
-      "name": "Man Young Woven Top - Orange",
-      "baseline": 999.0,
-      "price": 259.0,
-      "drop_pct": 74.1,
-      "url": "https://www.jumia.com.eg/defacto-man-young-woven-top-orange-134594628.html"
     },
     {
       "id": "jumia-134085837",
@@ -161,14 +153,6 @@
       "price": 389.0,
       "drop_pct": 53.6,
       "url": "https://www.jumia.com.eg/lc-waikiki-crew-neck-one-piece-printed-jersey-mens-t-shirt-134246010.html"
-    },
-    {
-      "id": "jumia-134088630",
-      "name": "Man Young Woven Top - Ecru",
-      "baseline": 1299.0,
-      "price": 616.0,
-      "drop_pct": 52.6,
-      "url": "https://www.jumia.com.eg/defacto-man-young-woven-top-ecru-134088630.html"
     },
     {
       "id": "jumia-134156476",
@@ -355,6 +339,14 @@
       "url": "https://www.jumia.com.eg/lc-waikiki-regular-fit-mens-crinkle-shirt-134823235.html"
     },
     {
+      "id": "jumia-135293773",
+      "name": "Super Trim 2 in 1 Full Body Hair Trimmer and Shaver, V-361, USB Charging, IPX6 Waterproof, LED Displ",
+      "baseline": 1199.0,
+      "price": 746.0,
+      "drop_pct": 37.8,
+      "url": "https://www.jumia.com.eg/vgr-super-trim-2-in-1-full-body-hair-trimmer-and-shaver-v-361-usb-charging-ipx6-waterproof-led-display-500mah-lithium-battery-blue-135293773.html"
+    },
+    {
       "id": "jumia-134668233",
       "name": "Defacto Regular Fit Shirt Collar Short Sleeve Blouse",
       "baseline": 639.0,
@@ -425,14 +417,6 @@
       "price": 623.0,
       "drop_pct": 33.7,
       "url": "https://www.jumia.com.eg/lc-waikiki-regular-fit-long-sleeve-mens-shirt-134246355.html"
-    },
-    {
-      "id": "jumia-135293773",
-      "name": "Super Trim 2 in 1 Full Body Hair Trimmer and Shaver, V-361, USB Charging, IPX6 Waterproof, LED Displ",
-      "baseline": 1199.0,
-      "price": 799.0,
-      "drop_pct": 33.4,
-      "url": "https://www.jumia.com.eg/vgr-super-trim-2-in-1-full-body-hair-trimmer-and-shaver-v-361-usb-charging-ipx6-waterproof-led-display-500mah-lithium-battery-blue-135293773.html"
     },
     {
       "id": "jumia-97111106",
