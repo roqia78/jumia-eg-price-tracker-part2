@@ -1,11 +1,11 @@
 {
-  "run_at": "2026-12-07T23:39:31.313918+00:00",
+  "run_at": "2026-12-08T00:27:19.226521+00:00",
   "total": 5144,
-  "priced": 4710,
+  "priced": 4709,
   "blocked": 0,
   "no_price": 0,
-  "out_of_stock": 434,
-  "priced_rate": 91.6,
+  "out_of_stock": 435,
+  "priced_rate": 91.5,
   "light_pages": 0,
   "light_rate": 0.0,
   "duration_secs": null,
@@ -459,8 +459,19 @@
       "url": "https://www.jumia.com.eg/lc-waikiki-regular-fit-long-sleeve-plaid-mens-shirt-133937917.html"
     }
   ],
-  "gate_flips_7d": 0,
-  "gate_flips": [],
+  "gate_flips_7d": 1,
+  "gate_flips": [
+    {
+      "id": "jumia-generic-tower-building-blocks-for-kids-103257469",
+      "expected": "out_of_stock",
+      "price": null,
+      "date": "2026-12-07",
+      "runs": [
+        "47929638796",
+        "47941321946"
+      ]
+    }
+  ],
   "gate_pinned": [],
   "light_by_shard": {
     "0": {
