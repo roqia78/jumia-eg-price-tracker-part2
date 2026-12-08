@@ -1,11 +1,11 @@
 {
-  "run_at": "2026-12-08T09:08:27.888059+00:00",
+  "run_at": "2026-12-08T09:39:09.464317+00:00",
   "total": 5144,
-  "priced": 4659,
-  "blocked": 0,
+  "priced": 4654,
+  "blocked": 1,
   "no_price": 0,
-  "out_of_stock": 485,
-  "priced_rate": 90.6,
+  "out_of_stock": 489,
+  "priced_rate": 90.5,
   "light_pages": 0,
   "light_rate": 0.0,
   "duration_secs": null,
@@ -457,6 +457,14 @@
       "price": 208.0,
       "drop_pct": 32.7,
       "url": "https://www.jumia.com.eg/defacto-defactofit-slim-fit-narrow-cut-sports-short-leg-shorts-134091340.html"
+    },
+    {
+      "id": "jumia-133409351",
+      "name": "Malvado game 19 × 19 × 15 Escape Evil Dog Cards Complicated game games for children's children's games",
+      "baseline": 95.0,
+      "price": 64.0,
+      "drop_pct": 32.6,
+      "url": "https://www.jumia.com.eg/generic-malvado-game-19-19-15-escape-evil-dog-cards-complicated-game-games-for-childrens-childrens-games-133409351.html"
     },
     {
       "id": "jumia-134694571",
