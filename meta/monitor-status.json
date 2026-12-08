@@ -1,8 +1,8 @@
 {
-  "run_at": "2026-12-08T17:42:47.903205+00:00",
+  "run_at": "2026-12-08T21:27:02.904736+00:00",
   "total": 5144,
-  "priced": 4698,
-  "blocked": 0,
+  "priced": 4696,
+  "blocked": 2,
   "no_price": 0,
   "out_of_stock": 446,
   "priced_rate": 91.3,
@@ -504,7 +504,9 @@
       ]
     }
   ],
-  "gate_pinned": [],
+  "gate_pinned": [
+    "jumia-generic-tower-building-blocks-for-kids-103257469"
+  ],
   "light_by_shard": {
     "0": {
       "light": 0,
