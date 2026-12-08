@@ -1,11 +1,11 @@
 {
-  "run_at": "2026-12-08T03:22:55.664715+00:00",
+  "run_at": "2026-12-08T04:38:43.834105+00:00",
   "total": 5144,
-  "priced": 4704,
+  "priced": 4705,
   "blocked": 0,
   "no_price": 0,
-  "out_of_stock": 440,
-  "priced_rate": 91.4,
+  "out_of_stock": 439,
+  "priced_rate": 91.5,
   "light_pages": 0,
   "light_rate": 0.0,
   "duration_secs": null,
@@ -57,14 +57,6 @@
       "price": 259.0,
       "drop_pct": 74.1,
       "url": "https://www.jumia.com.eg/defacto-100-cotton-boxy-fit-crew-neck-back-printed-short-sleeve-brown-t-shirt-135228430.html"
-    },
-    {
-      "id": "jumia-134513184",
-      "name": "LC Waikiki Crew Neck Patterned Baby Girl's Dress",
-      "baseline": 819.0,
-      "price": 269.0,
-      "drop_pct": 67.2,
-      "url": "https://www.jumia.com.eg/lc-waikiki-crew-neck-patterned-baby-girls-dress-134513184.html"
     },
     {
       "id": "jumia-134085837",
