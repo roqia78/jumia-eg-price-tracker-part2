@@ -1,5 +1,12 @@
 {
- "pending": {},
+ "pending": {
+  "jumia-generic-tower-building-blocks-for-kids-103257469": {
+   "status": "priced",
+   "price": 200.0,
+   "run_id": "48150528943",
+   "at": "2026-12-08T20:10:01.064214+00:00"
+  }
+ },
  "flips": [
   {
    "id": "jumia-generic-tower-building-blocks-for-kids-103257469",
