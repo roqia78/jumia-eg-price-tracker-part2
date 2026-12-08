@@ -1,10 +1,10 @@
 {
-  "run_at": "2026-12-08T01:46:32.512708+00:00",
+  "run_at": "2026-12-08T03:22:55.664715+00:00",
   "total": 5144,
-  "priced": 4703,
-  "blocked": 3,
+  "priced": 4704,
+  "blocked": 0,
   "no_price": 0,
-  "out_of_stock": 438,
+  "out_of_stock": 440,
   "priced_rate": 91.4,
   "light_pages": 0,
   "light_rate": 0.0,
@@ -67,14 +67,6 @@
       "url": "https://www.jumia.com.eg/lc-waikiki-crew-neck-patterned-baby-girls-dress-134513184.html"
     },
     {
-      "id": "jumia-134087175",
-      "name": "Summer Jogger Pants Waist Lace-up Pocket",
-      "baseline": 799.0,
-      "price": 279.0,
-      "drop_pct": 65.1,
-      "url": "https://www.jumia.com.eg/defacto-summer-jogger-pants-waist-lace-up-pocket-134087175.html"
-    },
-    {
       "id": "jumia-134085837",
       "name": "Woman A Line Long Sleeve Woven Dress - Black",
       "baseline": 1699.0,
@@ -97,14 +89,6 @@
       "price": 649.0,
       "drop_pct": 61.6,
       "url": "https://www.jumia.com.eg/lc-waikiki-relaxed-fit-mens-sweatpants-134887273.html"
-    },
-    {
-      "id": "jumia-133617698",
-      "name": "Leaves Roll-On – 5 in 1 Deodorant & Underarm Brightening Solution 48-Hour Odor Protection + Effectiv",
-      "baseline": 540.0,
-      "price": 209.0,
-      "drop_pct": 61.3,
-      "url": "https://www.jumia.com.eg/leaves-leaves-roll-on-5-in-1-deodorant-underarm-brightening-solution-48-hour-odor-protection-effective-gentle-brightening-warm-chocolate-velvet-vanilla-502-ml-133617698.html"
     },
     {
       "id": "jumia-134242307",
@@ -291,6 +275,14 @@
       "url": "https://www.jumia.com.eg/lc-waikiki-standard-fit-mens-gabardine-cargo-shorts-113424510.html"
     },
     {
+      "id": "jumia-134795817",
+      "name": "Polo Collar Pique Men's T-Shirt",
+      "baseline": 779.0,
+      "price": 449.0,
+      "drop_pct": 42.4,
+      "url": "https://www.jumia.com.eg/lc-waikiki-polo-collar-pique-mens-t-shirt-134795817.html"
+    },
+    {
       "id": "jumia-134459085",
       "name": "Defacto Oversize Fit Shirt Collar Linen Short Sleeve Shirt",
       "baseline": 1039.0,
@@ -371,6 +363,22 @@
       "url": "https://www.jumia.com.eg/defacto-regular-fit-open-collar-summer-short-sleeve-shirt-135066025.html"
     },
     {
+      "id": "jumia-134087175",
+      "name": "Summer Jogger Pants Waist Lace-up Pocket",
+      "baseline": 799.0,
+      "price": 509.0,
+      "drop_pct": 36.3,
+      "url": "https://www.jumia.com.eg/defacto-summer-jogger-pants-waist-lace-up-pocket-134087175.html"
+    },
+    {
+      "id": "jumia-135086175",
+      "name": "Polo Neck Men's Knitwear Sweater",
+      "baseline": 1319.0,
+      "price": 857.0,
+      "drop_pct": 35.0,
+      "url": "https://www.jumia.com.eg/lc-waikiki-polo-neck-mens-knitwear-sweater-135086175.html"
+    },
+    {
       "id": "jumia-135157040",
       "name": "Knee Length Men's Swimming Shorts",
       "baseline": 719.0,
@@ -425,6 +433,14 @@
       "price": 999.0,
       "drop_pct": 33.4,
       "url": "https://www.jumia.com.eg/soundpeats-life-true-wireless-anc-earbuds-with-charging-case-black-97111106.html"
+    },
+    {
+      "id": "jumia-135084068",
+      "name": "Relaxed Fit Men's Trousers",
+      "baseline": 2339.0,
+      "price": 1559.0,
+      "drop_pct": 33.3,
+      "url": "https://www.jumia.com.eg/lc-waikiki-relaxed-fit-mens-trousers-135084068.html"
     },
     {
       "id": "jumia-134091340",
