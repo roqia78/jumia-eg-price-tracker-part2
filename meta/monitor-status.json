@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-09T00:30:33.242537+00:00",
+  "run_at": "2026-12-09T01:51:18.161862+00:00",
   "total": 5144,
   "priced": 4702,
   "blocked": 2,
@@ -139,6 +139,14 @@
       "url": "https://www.jumia.com.eg/almas-ameer-al-oud-eau-de-perfum-for-unisex-100ml-134353786.html"
     },
     {
+      "id": "jumia-134195779",
+      "name": "LC Waikiki Man Trousers",
+      "baseline": 1229.0,
+      "price": 549.0,
+      "drop_pct": 55.3,
+      "url": "https://www.jumia.com.eg/lc-waikiki-man-trousers-134195779.html"
+    },
+    {
       "id": "jumia-134643476",
       "name": "Almas Mamoul Saadah 60g Premium Arabic Incense Bakhoor Oud Wood Accents with Soft Oriental Florals f",
       "baseline": 1110.0,
@@ -153,14 +161,6 @@
       "price": 389.0,
       "drop_pct": 53.6,
       "url": "https://www.jumia.com.eg/lc-waikiki-crew-neck-one-piece-printed-jersey-mens-t-shirt-134246010.html"
-    },
-    {
-      "id": "jumia-134156476",
-      "name": "710 Loose Fit Men's Jean",
-      "baseline": 1559.0,
-      "price": 769.0,
-      "drop_pct": 50.7,
-      "url": "https://www.jumia.com.eg/lc-waikiki-710-loose-fit-mens-jean-134156476.html"
     },
     {
       "id": "jumia-133844705",
