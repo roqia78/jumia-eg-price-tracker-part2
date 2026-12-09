@@ -1,8 +1,8 @@
 {
-  "run_at": "2026-12-09T15:54:35.044744+00:00",
+  "run_at": "2026-12-09T17:43:21.056775+00:00",
   "total": 5144,
-  "priced": 4699,
-  "blocked": 2,
+  "priced": 4697,
+  "blocked": 4,
   "no_price": 0,
   "out_of_stock": 443,
   "priced_rate": 91.3,
@@ -457,14 +457,6 @@
       "price": 619.0,
       "drop_pct": 34.1,
       "url": "https://www.jumia.com.eg/lc-waikiki-regular-fit-short-sleeve-mens-shirt-133814911.html"
-    },
-    {
-      "id": "jumia-134246355",
-      "name": "Regular Fit Long Sleeve Men's Shirt",
-      "baseline": 939.0,
-      "price": 623.0,
-      "drop_pct": 33.7,
-      "url": "https://www.jumia.com.eg/lc-waikiki-regular-fit-long-sleeve-mens-shirt-134246355.html"
     },
     {
       "id": "jumia-134860580",
