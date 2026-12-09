@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-09T10:30:50.677732+00:00",
+  "run_at": "2026-12-09T12:14:43.707426+00:00",
   "total": 5144,
   "priced": 4693,
   "blocked": 3,
@@ -107,6 +107,14 @@
       "url": "https://www.jumia.com.eg/lc-waikiki-mens-regular-fit-poplin-shirt-134833732.html"
     },
     {
+      "id": "jumia-134880027",
+      "name": "Slim Fit Men's Fabric Trousers",
+      "baseline": 1559.0,
+      "price": 689.0,
+      "drop_pct": 55.8,
+      "url": "https://www.jumia.com.eg/lc-waikiki-slim-fit-mens-fabric-trousers-134880027.html"
+    },
+    {
       "id": "jumia-134353760",
       "name": "Lily Rose, Eau de Parfum for Women, 100ml, Long Lasting Floral Fruity Tropical Perfume, Mango, Cocon",
       "baseline": 830.0,
@@ -155,6 +163,14 @@
       "url": "https://www.jumia.com.eg/almas-perfumes-almas-mamoul-saadah-60g-premium-arabic-incense-bakhoor-oud-wood-accents-with-soft-oriental-florals-for-smart-electric-traditional-burner-home-fragrance-luxury-room-perfume-134643476.html"
     },
     {
+      "id": "jumia-134851171",
+      "name": "Slim Fit Gabardine Men's Chino Trousers",
+      "baseline": 1559.0,
+      "price": 719.0,
+      "drop_pct": 53.9,
+      "url": "https://www.jumia.com.eg/lc-waikiki-slim-fit-gabardine-mens-chino-trousers-134851171.html"
+    },
+    {
       "id": "jumia-134246010",
       "name": "Crew Neck One Piece Printed Jersey Men's T-Shirt",
       "baseline": 839.0,
@@ -187,12 +203,28 @@
       "url": "https://www.jumia.com.eg/vacation-deodorant-spray-raspberry-marshmellow-200-ml-135036487.html"
     },
     {
+      "id": "jumia-134920897",
+      "name": "Crew Neck Striped Men's T-Shirt",
+      "baseline": 1319.0,
+      "price": 669.0,
+      "drop_pct": 49.3,
+      "url": "https://www.jumia.com.eg/lc-waikiki-crew-neck-striped-mens-t-shirt-134920897.html"
+    },
+    {
       "id": "jumia-135074414",
       "name": "Crew Neck Men's T-Shirt",
       "baseline": 479.99,
       "price": 249.0,
       "drop_pct": 48.1,
       "url": "https://www.jumia.com.eg/lc-waikiki-crew-neck-mens-t-shirt-135074414.html"
+    },
+    {
+      "id": "jumia-134169849",
+      "name": "Crew Neck Short Sleeve Man T-Shirt",
+      "baseline": 839.0,
+      "price": 439.0,
+      "drop_pct": 47.7,
+      "url": "https://www.jumia.com.eg/lc-waikiki-crew-neck-short-sleeve-man-t-shirt-134169849.html"
     },
     {
       "id": "jumia-134379371",
@@ -217,6 +249,14 @@
       "price": 659.0,
       "drop_pct": 45.1,
       "url": "https://www.jumia.com.eg/generic-childrens-doll-135285763.html"
+    },
+    {
+      "id": "jumia-134223964",
+      "name": "Crew Neck Short Sleeve Man T-Shirt",
+      "baseline": 599.0,
+      "price": 329.0,
+      "drop_pct": 45.1,
+      "url": "https://www.jumia.com.eg/lc-waikiki-crew-neck-short-sleeve-man-t-shirt-134223964.html"
     },
     {
       "id": "jumia-135285761",
@@ -267,6 +307,14 @@
       "url": "https://www.jumia.com.eg/lc-waikiki-standard-fit-mens-gabardine-cargo-shorts-113424510.html"
     },
     {
+      "id": "jumia-134120148",
+      "name": "Men's Espadrille Shoes With Woven Sole",
+      "baseline": 939.0,
+      "price": 539.0,
+      "drop_pct": 42.6,
+      "url": "https://www.jumia.com.eg/lc-waikiki-mens-espadrille-shoes-with-woven-sole-134120148.html"
+    },
+    {
       "id": "jumia-134795817",
       "name": "Polo Collar Pique Men's T-Shirt",
       "baseline": 779.0,
@@ -297,14 +345,6 @@
       "price": 799.0,
       "drop_pct": 41.2,
       "url": "https://www.jumia.com.eg/defacto-regular-fit-trousers-134340498.html"
-    },
-    {
-      "id": "jumia-134920897",
-      "name": "Crew Neck Striped Men's T-Shirt",
-      "baseline": 1319.0,
-      "price": 789.0,
-      "drop_pct": 40.2,
-      "url": "https://www.jumia.com.eg/lc-waikiki-crew-neck-striped-mens-t-shirt-134920897.html"
     },
     {
       "id": "jumia-129945071",
@@ -371,6 +411,14 @@
       "url": "https://www.jumia.com.eg/defacto-summer-jogger-pants-waist-lace-up-pocket-134087175.html"
     },
     {
+      "id": "jumia-134887092",
+      "name": "Relax Fit Men's Pleated Trousers",
+      "baseline": 1529.0,
+      "price": 979.0,
+      "drop_pct": 36.0,
+      "url": "https://www.jumia.com.eg/lc-waikiki-relax-fit-mens-pleated-trousers-134887092.html"
+    },
+    {
       "id": "jumia-135086175",
       "name": "Polo Neck Men's Knitwear Sweater",
       "baseline": 1319.0,
@@ -417,6 +465,14 @@
       "price": 623.0,
       "drop_pct": 33.7,
       "url": "https://www.jumia.com.eg/lc-waikiki-regular-fit-long-sleeve-mens-shirt-134246355.html"
+    },
+    {
+      "id": "jumia-134860580",
+      "name": "Crew Neck Printed Men's T-Shirt",
+      "baseline": 539.0,
+      "price": 359.0,
+      "drop_pct": 33.4,
+      "url": "https://www.jumia.com.eg/lc-waikiki-crew-neck-printed-mens-t-shirt-134860580.html"
     },
     {
       "id": "jumia-97111106",
