@@ -1,11 +1,11 @@
 {
-  "run_at": "2026-12-09T12:14:43.707426+00:00",
+  "run_at": "2026-12-09T14:08:08.893416+00:00",
   "total": 5144,
-  "priced": 4693,
+  "priced": 4669,
   "blocked": 3,
   "no_price": 0,
-  "out_of_stock": 448,
-  "priced_rate": 91.2,
+  "out_of_stock": 472,
+  "priced_rate": 90.8,
   "light_pages": 0,
   "light_rate": 0.0,
   "duration_secs": null,
@@ -73,14 +73,6 @@
       "price": 205.0,
       "drop_pct": 62.0,
       "url": "https://www.jumia.com.eg/leaves-leaves-roll-on-originalbaby-powder-50ml2-133634943.html"
-    },
-    {
-      "id": "jumia-134887273",
-      "name": "Relaxed Fit Men's Sweatpants",
-      "baseline": 1689.0,
-      "price": 649.0,
-      "drop_pct": 61.6,
-      "url": "https://www.jumia.com.eg/lc-waikiki-relaxed-fit-mens-sweatpants-134887273.html"
     },
     {
       "id": "jumia-134242307",
