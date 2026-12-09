@@ -1,10 +1,10 @@
 {
-  "run_at": "2026-12-08T23:30:40.416376+00:00",
+  "run_at": "2026-12-09T00:30:33.242537+00:00",
   "total": 5144,
   "priced": 4702,
-  "blocked": 3,
+  "blocked": 2,
   "no_price": 0,
-  "out_of_stock": 439,
+  "out_of_stock": 440,
   "priced_rate": 91.4,
   "light_pages": 0,
   "light_rate": 0.0,
@@ -25,14 +25,6 @@
       "price": 369.0,
       "drop_pct": 89.1,
       "url": "https://www.jumia.com.eg/defacto-cto-man-regular-fit-knitted-polo-t-shirt-130154046.html"
-    },
-    {
-      "id": "jumia-133823971",
-      "name": "Jogger Tactical Pants Normal Waist Cargo Pocket",
-      "baseline": 1699.0,
-      "price": 259.0,
-      "drop_pct": 84.8,
-      "url": "https://www.jumia.com.eg/defacto-jogger-tactical-pants-normal-waist-cargo-pocket-133823971.html"
     },
     {
       "id": "jumia-134268473",
