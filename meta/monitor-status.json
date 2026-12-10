@@ -1,11 +1,11 @@
 {
-  "run_at": "2026-12-09T22:36:21.241276+00:00",
+  "run_at": "2026-12-10T00:36:18.923448+00:00",
   "total": 5144,
-  "priced": 4706,
+  "priced": 4691,
   "blocked": 3,
   "no_price": 0,
-  "out_of_stock": 435,
-  "priced_rate": 91.5,
+  "out_of_stock": 450,
+  "priced_rate": 91.2,
   "light_pages": 0,
   "light_rate": 0.0,
   "duration_secs": null,
@@ -57,6 +57,14 @@
       "price": 259.0,
       "drop_pct": 74.1,
       "url": "https://www.jumia.com.eg/defacto-100-cotton-boxy-fit-crew-neck-back-printed-short-sleeve-brown-t-shirt-135228430.html"
+    },
+    {
+      "id": "jumia-134594628",
+      "name": "Man Young Woven Top - Orange",
+      "baseline": 999.0,
+      "price": 259.0,
+      "drop_pct": 74.1,
+      "url": "https://www.jumia.com.eg/defacto-man-young-woven-top-orange-134594628.html"
     },
     {
       "id": "jumia-134756135",
@@ -193,6 +201,14 @@
       "price": 389.0,
       "drop_pct": 53.6,
       "url": "https://www.jumia.com.eg/lc-waikiki-crew-neck-one-piece-printed-jersey-mens-t-shirt-134246010.html"
+    },
+    {
+      "id": "jumia-134088630",
+      "name": "Man Young Woven Top - Ecru",
+      "baseline": 1299.0,
+      "price": 616.0,
+      "drop_pct": 52.6,
+      "url": "https://www.jumia.com.eg/defacto-man-young-woven-top-ecru-134088630.html"
     },
     {
       "id": "jumia-133844705",
