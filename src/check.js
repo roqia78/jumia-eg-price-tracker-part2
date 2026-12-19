@@ -81,7 +81,9 @@ function loadJson(path, fallback) {
   return JSON.parse(readFileSync(path, 'utf8'));
 }
 function saveJson(path, obj) {
-  writeFileSync(path, JSON.stringify(obj, null, 2) + '\n', 'utf8');
+  // Compact JSON (2026-12-19 size fix, B.Tech-proven): pretty-printing
+  // bloated store.json toward GitHub's 100MB file limit.
+  writeFileSync(path, JSON.stringify(obj) + '\n', 'utf8');
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -90,6 +92,19 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const store = loadJson(STORE_FILE, { createdAt: new Date().toISOString(), products: {}, alerts: [] });
 if (!store.products) store.products = {};
 if (!store.alerts) store.alerts = [];
+
+// 2026-12-19 size fix: collapse consecutive same-price history entries
+// already in the store (keep first entry/time of each price segment and
+// every actual change). Baselines/current/alerts are untouched. This
+// shrinks the existing bloated store on the next save, local and GitHub.
+for (const rec of Object.values(store.products)) {
+  if (!Array.isArray(rec.history) || rec.history.length < 2) continue;
+  const deduped = [];
+  for (const h of rec.history) {
+    if (!deduped.length || deduped[deduped.length - 1].priceEgp !== h.priceEgp) deduped.push(h);
+  }
+  rec.history = deduped;
+}
 const outbox = loadJson(OUTBOX_FILE, []);
 
 const all = (loadJson(PRODUCTS_FILE, { products: [] }).products || [])
@@ -160,7 +175,14 @@ async function processProduct(product) {
   }
   rec.currentEgp = priceEgp;
   rec.lastCheckedAt = now;
-  rec.history.push({ at: now, priceEgp, source: 'direct-free' });
+  // Record history ONLY on an actual price change (2026-12-19 size fix):
+  // pushing every reading made history ~99% same-price duplicates and
+  // store.json >130MB, threatening GitHub's 100MB save limit.
+  if (!Array.isArray(rec.history)) rec.history = [];
+  const lastHist = rec.history[rec.history.length - 1];
+  if (!lastHist || lastHist.priceEgp !== priceEgp) {
+    rec.history.push({ at: now, priceEgp, source: 'direct-free' });
+  }
   Object.assign(rec, { id: product.id, name: product.name, categoryId: product.categoryId, productUrl: product.productUrl });
   const drop = rec.baselineEgp > 0 ? ((rec.baselineEgp - priceEgp) / rec.baselineEgp) * 100 : 0;
   console.log(`${product.id}: baseline ${rec.baselineEgp} → current ${priceEgp} EGP, drop ${drop.toFixed(1)}%`);
